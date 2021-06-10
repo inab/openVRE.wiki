@@ -1,6 +1,6 @@
-### [Home](home)
+### On this page
 
-- [What is openvre](what_is_openvre)
+- [What is openVRE](what_is_openvre)
 - [Bring your own tool](new_tool)
 - [Home](home)
 
