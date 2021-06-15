@@ -130,7 +130,7 @@ Again, two approaches are supported:
    
     Generate the `tool specification file` taking as reference some examples to fully annotate the new tool
     - JSON schemes:
-        - [tool specification](https://github.com/euCanSHare/vre/tree/master/tool_schemas/tool_specification)
+        - [tool schema minimal](https://github.com/euCanSHare/vre/tree/master/tool_schemas/tool_specification)
     - Examples:
         - dpfrep RUNNER (example of a R-based tool):  [tool_specification.json](https://github.com/inab/vre_dpfrep_executor/tree/master/tool_specification)
     
