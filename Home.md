@@ -10,6 +10,10 @@
 
 ### What is openVRE
 ### Architecture
+
+This figure shows an overview of the layout of the final computational infrastructure and how openVRE interacts with the different components: 
+
+
 ### Components
 ### Puggable resources 
 ##### Tools
