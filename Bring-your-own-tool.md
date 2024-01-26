@@ -68,7 +68,8 @@ These two files are the standardized input files of the VRE RUNNER installed in 
 
 Additionally, it is handy to have a shell script with the execution command line of the RUNNER (*i.e.* `test.sh`). The 2 previous files are passed in as arguments.
 
-Defining which are the input files and arguments that your tool will consume is essential to build the VRE job execution files. There are two ways of creating it:
+**How to**
+There are two ways of creating these test files:
 
 - **Manual approach**:
 
@@ -78,13 +79,13 @@ Defining which are the input files and arguments that your tool will consume is 
         - template RUNNER: [config.json & in_metadata.json](https://github.com/inab/vre_template_tool/tree/master/tests/basic)
         - dpfrep RUNNER (example of a R-based tool):  [config.json & in_metadata.json](https://github.com/inab/vre_dpfrep_executor/tree/master/tests/basic)
     - JSON schemes:
-        - euCanSHare VRE tool schemes: [tool schemas](https://github.com/euCanSHare/vre/tree/master/tool_schemas/tool_specification)
+        - VRE tool schemes: [tool schemas](https://github.com/euCanSHare/vre/tree/master/tool_schemas/tool_specification)
 
 - **VRE web interface approach**:
 
     Use the tool's developer admin panel to created these files. The user interface include web forms that allows the edition and validation of a JSON document gathering data about the input files and arguments. If you provide data about your local development environment (*i.e.* working directories or the location of test input files, VRE will generate a `config.json` and a `in_metadata.json` for downloading.
     - Where: in the left navigation menu, Admin &#8594; My Tools &#8594; Development &#8594; (+) Add new tool
-    - Requirements: user account with "tool developer" rights
+    - Requirements: user account with "tool developer" rights. Sign up to the VRE web and contact us to grant your account with the required permissions.
 
 > Note:<br/>
 > schemes are being adapted to each VRE project. If the list of accepted values for `data-type` or `file-type` is not covering your use-case, just contact us. We'll extend the supported metadata.
