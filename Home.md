@@ -38,6 +38,23 @@ The [branch Dockerized](https://github.com/inab/openVRE/tree/dockerized) of the 
 
 ![arch_2](https://github.com/inab/openVRE/raw/master/public/assets/layouts/layout/img/wiki/architecture_docker.png)
 
+### Installation
+
+openVRE provides a central manager and a user interface to the _in-premisses_ compute platform. Other components (see [the following section](#Components) ) are also required to build an operational infrastructure.  
+
+#### Manual installation
+Use the step-by-step [installation guide](https://github.com/inab/openVRE/tree/master/install) from the [OpenVRE source code](https://github.com/inab/openVRE) repository. It provide instructions on how to build and start the PHP-based application service.
+
+#### Docker-based installation
+To simplify the installation process, the following repository contains the code for deploying an operational openVRE-based computational platform out of the box. It includes a composition of the minimal dependent [components](#Components) (_i.e._ an authentication service, a local SGE queue system, etc.) along with the openVRE service. 
+
+| Containerized Platform 	| https://github.com/inab/dockerized_vre 	|
+| | |
+
+
+
+https://github.com/inab/dockerized_vre
+
 ### Components
 
 - **Queue system + oneflow:** Grid Engine is a general process scheduler typically used in cluster-based infrastructures. Here openVRE core acts as a submitter node that dispatch jobs to VM/s hosting the tool code, the workers. In fact, a queue is set up for each tool, and several VM replicas are associated to each queue. The availability of these replicas is controlled by oneFlow, an OpenNebula service that dynamically deploys VMs according to a set of configurable system metrics like the VM load. In this way, the number of queue workers can automatically grow or shrink on demand, with the only restriction of having at least one VM already deployed and ready to accept the first job petitions.
