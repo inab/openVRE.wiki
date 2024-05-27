@@ -45,15 +45,12 @@ openVRE provides a central manager and a user interface to the _in-premisses_ co
 #### Manual installation
 Use the step-by-step [installation guide](https://github.com/inab/openVRE/tree/master/install) from the [OpenVRE source code](https://github.com/inab/openVRE) repository. It provide instructions on how to build and start the PHP-based application service.
 
-#### Docker-based installation
+#### Docker-based deployment
 To simplify the installation process, the following repository contains the code for deploying an operational openVRE-based computational platform out of the box. It includes a composition of the minimal dependent [components](#Components) (_i.e._ an authentication service, a local SGE queue system, etc.) along with the openVRE service. 
 
-| Containerized Platform 	| https://github.com/inab/dockerized_vre 	|
-| | |
-
-
-
-https://github.com/inab/dockerized_vre
+|   |   |
+|---|---|
+| Containerized deployment | https://github.com/inab/dockerized_vre |
 
 ### Components
 
