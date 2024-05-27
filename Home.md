@@ -5,6 +5,7 @@
 
 * [What is openVRE](#What-is-openVRE)
 * [Architecture](#Architecture)
+* [Installation](#Installation)
 * [Components](#Components)
 * [Puggable resources](#Puggable-resources)
 * [Tools](#Tools)
