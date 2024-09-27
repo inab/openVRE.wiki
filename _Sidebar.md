@@ -1,6 +1,10 @@
-### On this page
+### How to
 
-- [Home](home)
+- [Introduction](home)
 - [Bring your own tool](Bring-your-own-tool)
-- [Add your own data repository](Add-your-own-data)
+- [Set a new linked account](set-linked-account)
+- Admin
+    - [Implement a new data interface](Add-your-own-data)
+    - [Register a new linked site](Add-new-linked-site)
+    - [Register a new tool](Register-new-tool)
 ---
