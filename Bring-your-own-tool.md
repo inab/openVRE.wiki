@@ -38,10 +38,14 @@ There are some steps to follow for achieving the integration of a your applicati
 ***
  
 ## How to bring in a new tool?
-Essentially, VRE will need the tool developer to provide three elements
 
-- (1) A **docker image** for your tool containing the application code and the **VRE RUNNER**
-- (2) A list of descriptive **metadata** fields annotating the tool (*i.e.* input files requirements, descriptions).
+###Method 1: Manual Installation
+
+Essentially, VRE will need the tool developer to provide three elements:
+
+- (1) The **application code** for your tool containing the application code;
+- (2) The **VRE RUNNER** and **VRE_Tool.py** adaptation;
+- (3) A list of descriptive **metadata** fields annotating the tool (*i.e.* input files requirements, descriptions).
 
 The following steps describe how to achieve it.
 
@@ -77,7 +81,7 @@ There are two ways of creating these test files:
 
     - Examples:
         - template RUNNER: [config.json & in_metadata.json](https://github.com/inab/vre_template_tool/tree/master/tests/basic)
-        - dpfrep RUNNER (example of a R-based tool):  [config.json & in_metadata.json](https://github.com/inab/vre_dpfrep_executor/tree/master/tests/basic)
+    
     - JSON schemes:
         - VRE tool schemes: [tool schemas](https://github.com/euCanSHare/vre/tree/master/tool_schemas/tool_specification)
 
@@ -95,8 +99,9 @@ There are two ways of creating these test files:
 #### STEP 2: Prepare a VRE RUNNER script for your application
 
 VRE RUNNERs are pieces of code that work as adapters between the VRE server and each of the integrated applications or pipelines. Eventually, the RUNNER should: 
+
 1. Consume the VRE job execution files that will be generated when a user submits a new job from the web interface,
-2. Run locally the wrapped application or pipeline (the command that would be the CMD for the docker image of the tool), and  
+2. Run locally the wrapped application or pipeline (the command that would be the CMD for the docker image of the tool), 
 3. Generate a list of output files, information that the VRE server will use to register and display the files at users' workspace.
 
 For preparing the RUNNER, the easiest option is to **take as reference a `RUNNER template `** and use it as skeleton to wrap your own application. The template includes a couple of python classes that parse and load VRE job execution files into python dictionaries. The template includes a method that you can customize at your convenience to call the application, module or pipeline to be integrated.  
@@ -106,15 +111,82 @@ For preparing the RUNNER, the easiest option is to **take as reference a `RUNNER
 1. **Fork or clone** the repository of the RUNNER template in your local development environment.
     | RUNNER template repository |  |
     | ------------- | ------------- |
-    | https://github.com/inab/vre_template_tool_dockerized | [documentation](https://vre-template-tool.readthedocs.io/en/latest/reference/classes.html) |
+    | https://github.com/inab/vre_template_tool | [documentation](https://vre-template-tool.readthedocs.io/en/latest/reference/classes.html) |
 
 2. (optional) Run the `demo` example. The RUNNER template is initially configured to "wrap" an application called `demo`. It demonstrates the overall flow of a VRE RUNNER.
     - How to: https://github.com/inab/vre_template_tool#run-the-wrapper
+
 3. **Include your own job execution files** in the repository. You can copy the JSON files generated in *STEP 1* into the `test/` folder of the repository to replace the basic `demo` example. They should contain the input files and arguments for a test execution of your tool. You can try again to run the RUNNER as above, but now it's going to fail, as the RUNNER is still expecting the arguments and the input files  of the `demo` example.
 
     Make sure that the absolute path of the working directory and the input files defined in these JSON files are accessible.
 
-4. **Implement the `run` method of the `VRE_Tool`** so that the function executes the application, module or pipeline to be integrated. The input file locations and argument values as defined in the job execution files are going to be the content of parameters received  in the  `run` method.
+4. **Implement the `run` method of the `VRE_Tool.py`** so that the function executes the application, module or pipeline to be integrated. The input file locations and argument values as defined in the job execution files are going to be the content of parameters received  in the  `run` method.
+
+```
+class myTool(Tool):
+    DEFAULT_KEYS = ['execution', 'project', 'description']
+    PYTHON_SCRIPT_PATH = "/home/../seqio_tool/extract_sequences.py" ##Your code application path
+```
+
+The *$PYTHON_SCRIPT_PATH* will point directly to your script. Make sure the path is consistent.
+
+> **Path consistency**
+>
+> Before running the ultimate VRE Tool dockerized version of your tool, make sure that the path you used in your Dockerfile could be easily called from the **$WORK_DIR** in the *vre_tool*
+> This path would never change in the VRE Tool , */home/vre_template_tool/*, so make sure to keep it in mind when changing the *$PYTHON_SCRIPT_PATH*.
+
+
+You would also need to specify in this code the inputs, arguments. The default is one *input_file* and one *argument*.
+This is how the **runToolExecution** section of *VRE_Tool_Template.py* has been modify to adapt to the SeqIO tool dependencies:
+
+```
+try:
+            # Get input files
+            input_file_1 = input_files.get('fasta_file')
+            if not os.path.isabs(input_file_1):
+                input_file_1 = os.path.normpath(os.path.join(self.parent_dir, input_file_1))
+
+            input_file_2 = input_files.get('ids_file')
+            if not os.path.isabs(input_file_2):
+                input_file_2 = os.path.normpath(os.path.join(self.parent_dir, input_file_2))
+
+            # TODO: add more input files to use, if it is necessary for you
+
+            # Get arguments
+            argument_1 = self.arguments.get('min_lenght')
+            if argument_1 is None:
+                errstr = "min_lenght must be defined."
+                logger.fatal(errstr)
+                raise Exception(errstr)
+
+```
+
+Finally, you would need to change the **cmd** command in the same code section,**following your requirments for your script**, who is gonna be called everytime the user would launch a job request.
+
+In the template version:
+
+```
+cmd = [
+                'bash', '/home/my_demo_pipeline.sh', output_file_path
+            ]
+```
+
+In the example SeqIO tool:
+
+
+```
+
+cmd = [
+                    'python3',
+                    self.parent_dir + self.PYTHON_SCRIPT_PATH,  # extract_sequences.py
+                    input_file_1,  # fasta file
+                    input_file_2, #ids file
+                    output_file_path,
+                    argument_1 #min_lenght
+            ]
+```
+
+Remember to change the name of the Dockerfile from *VRE_Tool_Template.py* to **VRE_Tool.py** for it to run and test.
 
 5. The RUNNER will be ready when the  wrapped application is properly executed and the output files are generated at the location specified in `output_files[].file.path`. These paths are usually defined in `config.json` file.
     Alternatively, if the name and number of the output files cannot be known before the execution, you should extend the `VRE_Tool.run` method to **define the `file.path` attribute** into the `output_files` dictionary. The RUNNER will write down it into the out-files metadata file (*i.e.* `out_metadata.json`).
@@ -138,7 +210,15 @@ Again, two approaches are supported:
         - [tool schema minimal](https://github.com/euCanSHare/vre/tree/master/tool_schemas/tool_specification)
     - Examples:
         - dpfrep RUNNER (example of a R-based tool):  [tool_specification.json](https://github.com/inab/vre_dpfrep_executor/tree/master/tool_specification)
+
+    Integrate the Tool in the MongoDB corresping section following the example [here]().
     
+    In **/openVRE/tools**, make a new directory copying the tool_skeleton one with the name of the tool (same ID that was used in Mongo);
+    
+    Modify the `input.php` file (*especially the $tool_id*) based on the requirments of the tools (more inputs, more arguments);
+
+    Modify the `/openVRE/tools/$your_tool/assets/home/` the index.html file, for your tool to be consinstent with the mongoDB.
+
     Save your tool specification file in your repository and send it all together to VRE administrators. They will validate the data and register the tool the the VRE.
 
 - **VRE web interface approach**:
