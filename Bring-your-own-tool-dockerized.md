@@ -237,3 +237,25 @@ You would find output data in whatever directoy was specified in the *metadata* 
 
 #### STEP (7) - Integrating the Tool in the openVRE infrastructure
 
+Once the RUNNER is successfully executing the application in your Dockerized development environment, it is time to ask for **registering the new tool** to the corresponding VRE server. To do so, some descriptive metadata on the new application is required, *i.e.*, tool descriptions and titles, ownership, references, keywords, etc.
+
+Again, two approaches are supported: 
+
+- **Manual approach**:
+   
+    Generate the `tool specification file` taking as reference some examples to fully annotate the new tool
+    - JSON schemes:
+        - [tool schema minimal](https://github.com/euCanSHare/vre/tree/master/tool_schemas/tool_specification)
+    - Examples:
+        - dpfrep RUNNER (example of a R-based tool):  [tool_specification.json](https://github.com/inab/vre_dpfrep_executor/tree/master/tool_specification)
+
+    Integrate the Tool in the MongoDB corresponding section following the example [here]().
+    
+    In **/volumes/openVRE/tools**, make a new directory copying the tool_skeleton one with the name of the tool (same ID that was used in Mongo);
+    
+    Modify the `input.php` file (*especially the $tool_id*) based on the requirments of the tools (more inputs, more arguments);
+
+    Modify the `/volumes/openVRE/tools/$your_tool/assets/home/` the index.html file, for your tool to be consinstent with the mongoDB.
+
+    Save your tool specification file in your repository and send it all together to VRE administrators. They will validate the data and register the tool the the VRE.
+
