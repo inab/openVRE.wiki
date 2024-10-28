@@ -17,25 +17,41 @@
 openVRE is a cloud-based working environment that allow to rapidly build your own computational platform. It offers:
 
 - a user-friendly web-based interface that integrates a number of pluggable resources:
-	- analysis tools or pipelines,
-	- interfaces to external data repositories,
-	- visualizaters
+	- Analysis tools and pipelines
+	- Interfaces to external data repositories
+	- Visualization tools
 - an scalable backend for cloud computing compatible with OCCI middlewares like OpenNebula or OpenStack.
 
 
 ### Architecture
 
-The [main repository](https://github.com/inab/openVRE) contains the source code of openVRE, including the web front-end, which can be easily customizable to your project, and the core code, responsible of managing data, metadata, processing units (analyses and visualizers) and computational resources. This figure shows an overview of one of the possible layouts for a computational infrastructure based on openVRE: 
+The [main repository](https://github.com/inab/openVRE) contains the source code of openVRE, including a customizable web front-end and core code that manages data, metadata, processing units (analysis and visualization tools),  and computational resources. The following diagram illustrates a possible layout for a computational infrastructure based on openVRE:
+
+
 
 ![arch_1](https://github.com/inab/openVRE/raw/master/public/assets/layouts/layout/img/wiki/architecture_overview.png)
 
-The different components makes possible to provide the computational environment for an analysis or visualization tool initiated by a user at the VRE web interface. The petition is processed by one of the two schedulers available, PMES or SGE-oneflow. They both end up triggering the tool in the particular virtual machine where the selected tool is encapsulated (see bellow the differences between both enactors). In any case, resources are dynamically assigned based on user demands as the number of dedicated VMs is proportional to the number of job petitions, as long as cloud computational resources allow it. Those VMs have access to a number of data volume where input files are accessible, either private (coming from user's workspace) or public datasets are available, and where output files will be written.
+Different components work together to provide a computational environment for analysis or visualization tools initiated by users via the VRE web interface. User requests are processed by one of two available schedulers: PMES or SGE-oneflow. These schedulers trigger the tools within the appropriate virtual machines (VMs) where the selected tools are encapsulated. Resources are dynamically allocated based on user demand, with the number of dedicated VMs scaling according to job requests, as allowed by cloud computational resources. These VMs access various data volumes where input files are stored—either private (from the user's workspace) or public datasets—and where output files are written.
 
-Once job's petition reaches the allocated VM, tool execution starts. Plugged-in VRE tools are independent software components developed by third parties (i.e. bioinformatics, researchers, statisticians) and eventually deployed in the on-premises VMs of the compute platform. They all show the common structure proposed by the [openvre-tool-api](https://github.com/inab/openvre-tool-api) so that openVRE core can uniformly trigger all tools.
+Once a job request reaches the allocated VM, tool execution begins. The integrated VRE tools are independent software components developed by third parties (e.g., bioinformaticians, researchers, statisticians) and are deployed on the on-premises VMs of the compute platform. All tools adhere to the common structure defined by the [openvre-tool-api](https://github.com/inab/openvre-tool-api), allowing the openVRE core to trigger them uniformly.
+
+### Components
+
+- **Queue system + oneflow:**  Grid Engine serves as a general process scheduler typically utilized in cluster-based infrastructures. In this context, the openVRE core acts as a submitter node, dispatching jobs to VMs that host the tool code (the workers). Each tool has a dedicated queue, with several VM replicas associated with each queue. The availability of these replicas is managed by Oneflow, an OpenNebula service that dynamically provisions VMs based on configurable system metrics, such as VM load. Consequently, the number of queue workers can automatically adjust to meet demand, with at least one VM required to handle job requests.
+
+- **PMES (Programming Model Enactment Service):** This service remotely controls job execution in the underlying cloud platform via the Open Cloud Computing Interface (OCCI), independent of the cloud middleware used (e.g., OpenNebula, OpenStack). PMES oversees VM creation, contextualization, application execution, and VM termination.
+
+- **openvre-tool-api:** This is a VRE tool skeleton written in Python, including parsing and modeling classes that facilitate batch and asynchronous execution. It provides a common command-line client for openVRE tools, acting as an adapter and uniform entry point between the openVRE core and the application code.
+
+- **:Authorization and Authentication Components:**
+ - **:Keycloak Server: ** Keycloak serves as the authorization and authentication component for openVRE. It can be installed locally or configured to refer to a remote domain. Keycloak enables secure user authentication and role-based access control, ensuring that only authorized users can access specific functionalities and data within the openVRE environment.
+ - **:HashiCorp Vault:** HashiCorp Vault is used to securely store keys and credentials that users need to launch jobs or access computational environments and databases. Vault provides a robust security model for managing sensitive data, enabling dynamic secrets, and controlling access to various resources.
+
+
 
 ##### Docker-based architecture
 
-The [branch Dockerized](https://github.com/inab/openVRE/tree/dockerized) of the main repository contains not only a containerized version of openVRE, but also the required components to deploy a minimal and functional computational cloud infrastructure. This figure shows the different parts:
+The [branch Dockerized](https://github.com/inab/openVRE/tree/dockerized) of the main repository provides a containerized version of openVRE along with the essential components needed to deploy a minimal yet functional computational cloud infrastructure.. While the underlying components for the infrastructure remain the same, they are packaged in a Docker environment for ease of deployment and scalability. The following diagram outlines these components:
 
 ![arch_2](https://github.com/inab/openVRE/raw/master/public/assets/layouts/layout/img/wiki/architecture_docker.png)
 
@@ -51,19 +67,13 @@ To simplify the installation process, the following repository contains the code
 
 |   |   |
 |---|---|
-| Containerized deployment | https://github.com/inab/dockerized_vre |
+| Containerized deployment |  [Install.md](https://github.com/inab/dockerized_vre/blob/hpc_access/Install.md) |
 
-### Components
 
-- **Queue system + oneflow:** Grid Engine is a general process scheduler typically used in cluster-based infrastructures. Here openVRE core acts as a submitter node that dispatch jobs to VM/s hosting the tool code, the workers. In fact, a queue is set up for each tool, and several VM replicas are associated to each queue. The availability of these replicas is controlled by oneFlow, an OpenNebula service that dynamically deploys VMs according to a set of configurable system metrics like the VM load. In this way, the number of queue workers can automatically grow or shrink on demand, with the only restriction of having at least one VM already deployed and ready to accept the first job petitions.
-
-- **PMES (Programming Model Enactment Service):** Service that remotely controls the execution of jobs in an underlying cloud platform through an Open Cloud Computing Interface (OCCI), regardless the cloud middleware in use (i.e, OpenNebula, OpenStack). PMES controls VM creation and contextualization, application execution, and VM destruction.
-
-- **openvre-tool-api:** VRE tool skeleton written in Python and including a set of parsing and modeling classes that triggers any batch and asynchronous execution while offering the common openVRE command-line client. In this way, openvre-tool-api acts as an adaptor, a uniform entrypoint between openVRE core and the application code itself.
 
 ### Pluggable resources 
 
-openVRE considers three different types of plug-gable pieces of software that can be integrated in a functional VRE in a modular by a VRE administrator. Depending on the 
+openVRE supports three distinct types of pluggable software components that can be integrated into a functional VRE in a modular fashion by a VRE administrator. Depending on the implementation method, different tutorials and guidelines are available for integrating these resources.
 
 ##### Tools
 
