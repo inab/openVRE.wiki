@@ -43,10 +43,9 @@ Once a job request reaches the allocated VM, tool execution begins. The integrat
 
 - **openvre-tool-api:** This is a VRE tool skeleton written in Python, including parsing and modeling classes that facilitate batch and asynchronous execution. It provides a common command-line client for openVRE tools, acting as an adapter and uniform entry point between the openVRE core and the application code.
 
-- **:Authorization and Authentication Components:**
- - **:Keycloak Server: ** Keycloak serves as the authorization and authentication component for openVRE. It can be installed locally or configured to refer to a remote domain. Keycloak enables secure user authentication and role-based access control, ensuring that only authorized users can access specific functionalities and data within the openVRE environment.
- - **:HashiCorp Vault:** HashiCorp Vault is used to securely store keys and credentials that users need to launch jobs or access computational environments and databases. Vault provides a robust security model for managing sensitive data, enabling dynamic secrets, and controlling access to various resources.
-
+- **Authorization and Authentication Components:**
+ - **Keycloak Server:** Keycloak serves as the authorization and authentication component for openVRE. It can be installed locally or configured to refer to a remote domain. Keycloak enables secure user authentication and role-based access control, ensuring that only authorized users can access specific functionalities and data within the openVRE environment.
+ - **HashiCorp Vault:** HashiCorp Vault is used to securely store keys and credentials that users need to launch jobs or access computational environments and databases. Vault provides a robust security model for managing sensitive data, enabling dynamic secrets, and controlling access to various resources.
 
 
 ##### Docker-based architecture
@@ -66,7 +65,6 @@ Use the step-by-step [installation guide](https://github.com/inab/openVRE/tree/m
 To simplify the installation process, the following repository contains the code for deploying an operational openVRE-based computational platform out of the box. It includes a composition of the minimal dependent [components](#Components) (_i.e._ an authentication service, a local SGE queue system, etc.) along with the openVRE service. 
 
 |   |   |
-|---|---|
 | Containerized deployment |  [Install.md](https://github.com/inab/dockerized_vre/blob/hpc_access/Install.md) |
 
 
