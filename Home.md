@@ -74,7 +74,7 @@ openVRE supports three distinct types of pluggable software components that can 
 
 ### Tools
 This installation guide provides instructions for implementing tools in openVRE. Depending on your preference and requirements, you can choose between two different methods: **Manual Installation** and **Dockerized Deployment**. Below are the details for each approach.
-
+You can find the ste-by-step instruction on how to integrate a tool on the platform [here](https://github.com/inab/openVRE/wiki/Bring-your-own-tool).
 
 ##### Visualizers
 
