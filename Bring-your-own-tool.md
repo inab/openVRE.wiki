@@ -39,7 +39,7 @@ There are some steps to follow for achieving the integration of a your applicati
  
 ## How to bring in a new tool?
 
-###Method 1: Manual Installation
+
 
 Essentially, VRE will need the tool developer to provide three elements:
 
