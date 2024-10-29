@@ -108,6 +108,8 @@ In the *Dockerfile_template*, you would only needed to modify the FROM command:
 ```
 INTEGRATE NEW TOOL CONTAINER
 FROM #YOUR IMAGE NAME HERE
+
+FROM mapoferri/seqio-tool:latest
 ```
 
 Remember to change the name of the Dockerfile from *Dockerfile_template* to **Dockerfile** to be able to build the image.
@@ -121,7 +123,7 @@ Since the new modified **Dockerfile** is gonna create it for you automatically f
 ```
 class myTool(Tool):
     DEFAULT_KEYS = ['execution', 'project', 'description']
-    PYTHON_SCRIPT_PATH = "/home/../seqio_tool/extract_sequences.py"
+    PYTHON_SCRIPT_PATH = "/../seqio_tool/extract_sequences.py"
 ```
 
 The *$PYTHON_SCRIPT_PATH* will point directly to your script **as you saved it in your Dockeri image**. Make sure the path is consistent.
