@@ -198,12 +198,126 @@ You can find them in *template/vre_template_tool/tests/basic_docker* directory.
    - Contains a list of input files selected by the user for a specific run, including:
      - Values of the arguments
      - List of expected output files
-
+```ç
+{
+    "input_files": [
+            {
+            "name": "fasta_file",
+            "value": "unique_file_id_5e14abe0a37012.29503907",
+            "required": true,
+            "allow_multiple": false
+        },
+        {
+            "name": "ids_file",
+            "value": "unique_file_id_5e14abe0a37012.29503908",
+            "required": true,
+            "allow_multiple": false
+        }
+    ],
+    "arguments": [
+        {
+            "name": "execution",
+            "value": "/shared_data/userdata/user_1/run000"
+        },
+        {
+            "name": "project",
+            "value": "example"
+        },
+        {
+            "name": "description",
+            "value": "test"
+        },
+        {
+            "name": "min_lenght",
+            "value": "50"
+        }
+    ],
+    "output_files": [
+        {
+            "name": "output_fasta",
+            "required": true,
+            "allow_multiple": false,
+            "file": {
+                "file_type": "FASTA",
+                "data_type": "result",
+                "meta_data": {
+                    "visible": true,
+                    "tool": "seqio_tool",
+                    "description": "Demo output file."
+                },
+                "file_path": "/shared_data/public_tmp/outputfasta.fasta"
+            }
+        }
+    ]}
+```
 2. **Input Files Metadata File (`in_metadata.json`)**
    - Contains metadata for each input file listed in `config.json`, including:
      - Absolute file path
      - Other relevant metadata information
-
+```
+[
+    {
+        "_id": "unique_file_id_5e14abe0a37012.29503907",
+        "type": "file",
+        "file_path": "/shared_data/public_tmp/fasta_file.txt",
+        "file_type": "TXT",
+        "data_type": "input_file",
+        "compressed": 0,
+        "sources": [],
+        "user_id": "user_id",
+        "creation_time": {
+            "$date": {
+                "$numberLong": 1612777323000
+            }
+        },
+        "meta_data": {
+            "size": 0,
+            "project": "example",
+            "atime": {
+                "$date": {
+                    "$numberLong": 1612777323000
+                }
+            },
+            "parentDir": "unique_file_id_5e14abe0a37742.64003100",
+            "lastAccess": {
+                "$date": {
+                    "$numberLong": 1612777323000
+                }
+            }
+        }
+    },
+    {
+        "_id": "unique_file_id_5e14abe0a37012.29503908",
+        "type": "file",
+        "file_path": "/shared_data/public_tmp/ids.txt",
+        "file_type": "TXT",
+        "data_type": "input_file",
+        "compressed": 0,
+        "sources": [],
+        "user_id": "user_id",
+        "creation_time": {
+            "$date": {
+                "$numberLong": 1612777323000
+            }
+        },
+        "meta_data": {
+            "size": 0,
+            "project": "example",
+            "atime": {
+                "$date": {
+                    "$numberLong": 1612777323000
+                }
+            },
+            "parentDir": "unique_file_id_5e14abe0a37742.64003100",
+            "lastAccess": {
+                "$date": {
+                    "$numberLong": 1612777323000
+                }
+            }
+        }
+    }
+]
+```
 > For testing the image:
 > If some input files for running the test are provided, make sure to save/move them in the *template/vre_template_tool/tests/basic_docker/volumes/public/* directory, since by default is the one the test_VRE_RUNNER.sh script has as an input.
 
