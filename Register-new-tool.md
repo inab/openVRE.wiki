@@ -37,7 +37,7 @@
         "my_on_premises_cloud": {
           "launcher": "docker_SGE",
           "default_cloud": true,
-          "queue": "local_disc4all.q",
+          "queue": "local.q",
           "executable": "/home/vre_template_tool/VRE_RUNNER",
           "executable_type": "docker"
         }
