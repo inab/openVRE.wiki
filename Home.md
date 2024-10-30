@@ -51,7 +51,9 @@ Once a job request reaches the allocated VM, tool execution begins. The integrat
 - **Virtual Research Environment**: Digital workspace designed to support the entire lifecycle of a research project. It provides researchers with the tools, services, and resources needed to conduct collaborative research online.
 - *Job Schedulers*:
     - **Queue systems:**  openVRE relays on well-known workload managers to handle job scheduling and resource allocation. By default, support is given for SGE (Oracle Grid Engine, formerly Sun Grid Engine) and SLURM (Simple Linux Utility for Resource Management). They serve as the core server responsible for launching and managing jobs in a virtual cluster-based infrastructure. In this context, the openVRE core acts as a submitter node, dispatching jobs to VMs that host the tool code (the workers). Each tool has a dedicated queue, with several VM replicas associated with each queue. The availability of these replicas is managed by Oneflow, an OpenNebula service that dynamically provisions VMs based on configurable system metrics, such as VM load. Consequently, the number of queue workers can automatically adjust to meet demand, ensuring that there is always a VM available to handle job requests.
-    - **PMES (Programming Model Enactment Service):** This service remotely controls job execution on the SGE core server in the underlying cloud platform via the Open Cloud Computing Interface (OCCI), independent of the cloud middleware used (e.g., OpenNebula, OpenStack). PMES oversees VM creation, contextualization, application execution, and VM termination, facilitating the efficient execution of jobs submitted to the SGE.
+    - **Message Brokers:** openVRE is also able to send remote job petitions via message brokers. The integration of RabbitMQ is in progress. Right now, PMES (Programming Model Enactment Service) is integrated. This service remotely controls job execution on the SGE core server in the underlying cloud platform via the Open Cloud Computing Interface (OCCI), independent of the cloud middleware used (e.g., OpenNebula, OpenStack). PMES oversees VM creation, contextualization, application execution, and VM termination, facilitating the efficient execution of jobs submitted to the SGE.
+
+![arch_2](https://github.com/inab/openVRE/raw/master/public/assets/layouts/layout/img/wiki/launchers.png)
 
 - **Tools Database (MongoDB):** The backbone of the openVRE architecture, MongoDB is a NoSQL database that stores all data, including user information, job metadata, and tool configurations. Its flexible schema allows for dynamic data modeling, making it ideal for the varying requirements of computational tasks. MongoDB ensures efficient data retrieval and management, supporting the scalability needed for large-scale analyses and visualizations.
 
@@ -85,10 +87,57 @@ To simplify the installation process, the following repository contains the code
 openVRE supports three distinct types of pluggable software components that can be integrated into a functional VRE in a modular fashion by a VRE administrator. Depending on the implementation method, different tutorials and guidelines are available for integrating these resources.
 
 ### Tools
+
+##### What are openVRE Tools?
+
+openVRE Tools are modular computational units in the openVRE analysis platform, enabling diverse research functions. Developed by third-party Tool Developers, these tools are parameterized by researchers to fit specific project needs. Once configured, they are scheduled and executed by the platform’s compute back-end. Implemented within **software containers** (e.g., Docker, Singularity), openVRE Tools ensure compatibility, portability, and isolation, making it straightforward to integrate various analytical tools or pipelines seamlessly into the research platform.
+
+![tool_parts](https://github.com/inab/openVRE/blob/master/public/assets/layouts/layout/img/wiki/tool_parts.png)
+
+
+***
+
+```
+$TOOL_EXECUTABLE                      \
+    --config job_configuration.json   \
+    --in_metadata input_metadata.json \
+    --out_metadata manifest_output.json > tool.log
+```
+
+***
+
+##### Types of Tools
+
+There are two primary categories of tools within the openVRE platform:
+
+- **Non-Interactive Tools**: These operate in batch mode, processing data without user intervention, making them ideal for automated tasks and large datasets.
+
+- **Interactive Tools**: These provide a user-friendly, web-based interface that allows researchers to engage directly with the tool, facilitating real-time data analysis and customization.
+
+
+##### How to bring your own tool?
+
 This installation guide provides instructions for implementing tools in openVRE. Depending on your preference and requirements, you can choose between two different methods: **Manual Installation** and **Dockerized Deployment**. Below are the details for each approach.
 You can find the ste-by-step instruction on how to integrate a tool on the platform [here](https://github.com/inab/openVRE/wiki/Bring-your-own-tool) and [here](https://github.com/inab/openVRE/wiki/Bring-your-own-tool-dockerized) for Dockerized version.
 
-##### Visualizers
+### Repository Interfaces
 
-##### Repository Interfaces
+Exist a collection of already implemented data repository interfaces ready to be integrated in any openVRE. Here the list
 
+- OpenStack Swift Object Storage: Swift is an OpenStack service for scalable, distributed storage, commonly used for archiving large datasets in research and industry. It enables researchers to store, retrieve, and share unstructured data securely and efficiently across distributed systems.
+
+- via WebDAV:
+    - Nextcloud: Nextcloud is an open-source platform for file sharing and collaboration, allowing researchers to manage, sync, and securely share data through WebDAV support, which enables remote access and integration with other services.
+
+- via HTTP APIs:
+    - XNAT (eXtensible Neuroimaging Archive Toolkit) is an open-source imaging informatics platform for storing, managing, and sharing neuroimaging and biomedical research data, frequently used in medical imaging studies.
+
+    - ArrayExpress: A functional genomics data repository managed by EMBL-EBI, ArrayExpress archives and provides access to gene expression data from high-throughput technologies, facilitating data reuse and integrative analysis.
+
+    - BigNASim: BigNASim is a specialized repository and data management platform for nucleic acid simulations, offering structured data resources for large-scale bioinformatics and computational chemistry projects involving DNA and RNA structures.
+
+- European Genome-Phenome Archive (EGA): The EGA provides secure data storage and controlled access for genomic and phenotypic data, supporting personalized medicine research by sharing sensitive human data responsibly within the European research community.
+
+- B2SHARE: Developed by EUDAT, B2SHARE is an open data repository service for researchers to store, publish, and share research data while supporting metadata standards for findability and interoperability.
+
+- Rclone (*in progress*): Rclone is a command-line tool designed for managing, syncing, and transferring data across various cloud storage services. It supports encrypted transfers and integrates with over 40 storage backends, making it popular in research environments that require secure data movement and replication across platforms.
