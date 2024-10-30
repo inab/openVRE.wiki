@@ -92,11 +92,11 @@ In this tool case, the image would be available on **[Docker Hub](https://hub.do
 
 #### STEP (2) - Wrapping the Tool for openVRE
 
-Clone the **[vre_template_tool_dockerized]**(https://github.com/inab/vre_template_tool_dockerized/) in your system
+Clone the [**vre_template_tool_dockerized**](https://github.com/mapoferri/vre_dockerized_tool_techthon.git) in your system
 
 ```
-git clone https://github.com/inab/vre_template_tool_dockerized/
-cd vre_template_tool_dockerized/template/
+git clone https://github.com/mapoferri/vre_dockerized_tool_techthon.git
+cd vre_dockerized_tool_techthon/template/
 ```
 
 This is gonna be our working directory from this point on.
