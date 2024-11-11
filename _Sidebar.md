@@ -8,4 +8,5 @@
     - [Implement a new data interface](Add-your-own-data)
     - [Register a new linked site](Add-new-linked-site)
     - [Register a new tool](Register-new-tool)
+    - [Register a new interactive tool](Register-new-interactive-tool)
 ---
