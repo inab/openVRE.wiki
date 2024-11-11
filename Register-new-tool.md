@@ -13,13 +13,16 @@ The installation process includes the following steps:
 5. Ensuring consistency across file_type and data_type collections in MongoDB.
 
 
+***
+The working directory for this tutorial is the _dockerized_vre_ from the previous step of [installing the Dockerized version of VRE](https://github.com/inab/dockerized_vre/blob/hpc_access/Install.md) and [Creating a Dockerized VRE adapted tool](https://github.com/inab/openVRE/wiki/Bring-your-own-tool-dockerized).
+***
 
-
-
-
-
-
-
+## **Step 1: Set Up the Tool Directory**
+1. **Navigate to the tools directory** in your openVRE system:
+```
+cd volumes/openVRE/tools/
+```
+2. 
 
 
 
