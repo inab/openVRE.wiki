@@ -10,27 +10,34 @@ In this step, we are gonna take as an example a VTK Viewer, which is a stand-alo
 
 Navigate to _volumes/openVRE/tools/_ and create a new directory for your tool. For example, if you're adding a tool called _vtk_viewer_, run the following:
 
-`mkdir volumes/openVRE/tools/vtk_viewer`
+```
+mkdir volumes/openVRE/tools/vtk_viewer
+```
 
 2. **Create Required Files:**
 Inside the new tool directory, ensure you have the following structure:
 
-`volumes/openVRE/tools/vtk_viewer/
+```
+volumes/openVRE/tools/vtk_viewer/
 ├── input.php
 ├── output.php
 └── assets/
     └── home/
         └── index.html
-`
+```
+
 You can use the _**tool_skeleton**_ directory as a template, but ensure that the content of these files matches the specific needs of your new tool.
 
-##  Modify `_input.php_` to Handle Tool Requirements
+
+##  Step 2: Modify `_input.php_` to Handle Tool Requirements
 
 In this step, you will modify the _input.php_ file to properly handle the tool’s input based on the MongoDB data structure and collection we are gonna update as last step.
 
 1. Find the **Tool ID Section**: Open _input.php_ and locate the line that retrieves the tool details. Modify the **$toolId** to match your tool’s ID.
 
-`$toolId = "vtk_viewer";  // Change this to your tool's ID`
+```
+$toolId = "vtk_viewer";  // Change this to your tool's ID
+```
 
 **The $tool_id would be the _id in the MongoDB Tools collections, so make sure they are matching!**
 
@@ -40,16 +47,19 @@ In this step, you will modify the _input.php_ file to properly handle the tool�
 In the section where the input files are handled, update the code to dynamically show and retrieve the file based on file types from MongoDB. Specifically, you’ll need to access the `data_type` collection to match the file types required by your tool. In this example, the _input_file_ is gonna a single one, since the visualizer is gonna process one file at a time. 
 
 **Original tool_skeleton code:**
-`<?php if( $_REQUEST["op"] == 0 ) { ?>
+```
+<?php if( $_REQUEST["op"] == 0 ) { ?>
     <div class="col-md-12">
         <?php $ff = matchFormat_File($tool['input_files']['your_input_file_name']['file_type'], $inPaths); ?>
         <?php InputTool_printSelectFile($tool['input_files']['your_input_file_name'], $rerunParams['your_input_file_name'], $ff[0], false, true); ?>
     </div>
-<?php } ?>`
+<?php } ?>
+```
 
 **Modified code:**
 
-`<?php if( $_REQUEST["op"] == 0 ) { ?>
+```
+<?php if( $_REQUEST["op"] == 0 ) { ?>
     <div class="col-md-12">
         <?php
             // Dynamically fetch file type from the MongoDB collection 'data_type'
@@ -57,7 +67,8 @@ In the section where the input files are handled, update the code to dynamically
             InputTool_printSelectFile($tool['input_files']['object_file'], $rerunParams['object_file'], $fileType[0], false, true);
         ?>
     </div>
-<?php } ?>`
+<?php } ?>
+```
 
 
 
@@ -65,23 +76,32 @@ In the section where the input files are handled, update the code to dynamically
 The tool will now fetch the `_file_type_` and `_data_type_` dynamically based on the MongoDB collection. You’ll need to replace your_input_file_name with the actual input file key as defined in your MongoDB tools collection.
 ***
 
-## Modify Assets (e.g., `index.html`, Images)
+## Step 3: Modify Assets (e.g., `index.html`, Images)
 
 Next, modify the assets directory for your tool:
-1. Update` index.html`:
-Open` volumes/openVRE/tools/vtk_viewer/assets/home/index.html` and replace paths referencing the skeleton tool with your new tool’s paths.
+
+1. Update `index.html`:
+
+Open `volumes/openVRE/tools/vtk_viewer/assets/home/index.html` and replace paths referencing the skeleton tool with your new tool’s paths.
 For example:
 
 ```
 <link rel="stylesheet" type="text/css" href="path_to_vtk_viewer/css/style.css">
 <img src="path_to_vtk_viewer/img.png" alt="VTK Viewer">
 <img src="path_to_vtk_viewer/logo.png" alt="VTK Viewer Logo">
+
 ```
+2. **Change Images (if necessary)**:
+ * If the images (`img.png`, `logo.png`) need to be updated for your tool, replace them in the `assets` folder with the appropriate images.
+ * If you don’t need custom images, the default ones will be shown.
 
+## Add the Tool to MongoDB Collection
 
+To ensure your tool is integrated properly into the system, you need to add it to the MongoDB `tools` collection.
 
-
-
+1. **Add Tool to MongoDB (via MongoDB Compass or JSON File):**
+> * **Option 1: Add tool dynamically via MongoDB Compass:**
+> > Open MongoDB Compass and navigate to the` tools` collection.
 
 
 Standard MongoDB file
