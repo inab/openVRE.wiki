@@ -1,3 +1,97 @@
+# Installing and Instantiating a Non-Interactive Tool in openVRE
+
+This documentation outlines the process for adding a **non-interactive tool** to the openVRE platform. In this case, we will use the **SEQIO Tool** as an example. The SEQIO Tool processes a _FASTA file_ and extracts sequences based on a list of IDs provided in a separate text file, generating a new FASTA file with the selected sequences.
+
+The tool is designed to be **dockerized and non-interactive**, meaning that the user provides the required input files (FASTA file and ID list file) and submits the job to the system. Once the job completes, the user can download the resulting FASTA file that contains the extracted sequences.
+
+The installation process includes the following steps:
+
+1. Setting up the tool directory.
+2. Modifying input and output PHP files for proper configuration.
+3. Updating asset paths and images for the tool interface.
+4. Adding the tool configuration to the MongoDB database.
+5. Ensuring consistency across file_type and data_type collections in MongoDB.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## MongoDB JSON schema 
 
 ```
