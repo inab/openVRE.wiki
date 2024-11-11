@@ -98,3 +98,9 @@ Standard MongoDB file
     }
   ]
 }`
+
+
+* add the tool to mongo
+* add file_type and data_type to mongo for file reference in file_inputs  
+* make sure image has not tag ":"
+* add the directory to 
