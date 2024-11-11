@@ -4,7 +4,7 @@ This guide provides the steps to add and configure a new **interactive** tool in
 
 By following these steps, your tool will be available to users in the openVRE as an interactive tool, allowing them to run jobs and interact with the tool in real-time via a web interface. This setup ensures that all necessary configurations are made for both the backend (e.g., MongoDB and PHP configurations) and frontend (e.g., HTML and assets) to provide a seamless interactive experience for users.
 
-The working directory for this tutorial is the _dockerized_vre_ from the previous step of [installing the Dockerized version of VRE]() and [Creating a Dockerized VRE adapted tool]().
+The working directory for this tutorial is the _dockerized_vre_ from the previous step of [installing the Dockerized version of VRE](https://github.com/inab/dockerized_vre/blob/hpc_access/Install.md) and [Creating a Dockerized VRE adapted tool](https://github.com/inab/openVRE/wiki/Bring-your-own-tool-dockerized).
 In this step, we are gonna take as an example a VTK Viewer, which is a stand-alone instantiation of Paraview Visualizer for _OBJ, STL and PTH_ files.
 
 ## Step 1: Create Tool Directory and Initial Files
@@ -257,7 +257,7 @@ Example of adding a new file type:
 }
 ```
 
-3. **Update `data_type` Collection: ** 
+3. **Update `data_type` Collection:** 
 If necessary, add new data types to the `data_type` collection to match the tool’s input/output requirements.
 Example of adding a new data type:
 
