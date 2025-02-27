@@ -140,11 +140,11 @@ This is how the **runToolExecution** section of *VRE_Tool_Template.py* has been 
 ```
 try:
             # Get input files
-            input_file_1 = input_files.get('fasta_file')
+            input_file_1 = input_files.get('input_fasta')
             if not os.path.isabs(input_file_1):
                 input_file_1 = os.path.normpath(os.path.join(self.parent_dir, input_file_1))
 
-            input_file_2 = input_files.get('ids_file')
+            input_file_2 = input_files.get('ids_txt')
             if not os.path.isabs(input_file_2):
                 input_file_2 = os.path.normpath(os.path.join(self.parent_dir, input_file_2))
 
