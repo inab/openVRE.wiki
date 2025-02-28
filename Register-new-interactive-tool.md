@@ -4,10 +4,13 @@ This guide provides the steps to add and configure a new **interactive** tool in
 
 By following these steps, your tool will be available to users in the openVRE as an interactive tool, allowing them to run jobs and interact with the tool in real-time via a web interface. This setup ensures that all necessary configurations are made for both the backend (e.g., MongoDB and PHP configurations) and frontend (e.g., HTML and assets) to provide a seamless interactive experience for users.
 
----
+***
+
 The working directory for this tutorial is the _dockerized_vre_ from the previous step of [installing the Dockerized version of VRE](https://github.com/inab/dockerized_vre/blob/hpc_access/Install.md) and [Creating a Dockerized VRE adapted tool](https://github.com/inab/openVRE/wiki/Bring-your-own-tool-dockerized).
 In this step, we are gonna take as an example a VTK Viewer, which is a stand-alone instantiation of Paraview Visualizer for _OBJ, STL and PTH_ files.
----
+
+
+****
 ## Step 1: Create Tool Directory and Initial Files
 
 1. **Create Tool Directory:** 
@@ -18,6 +21,14 @@ Navigate to _volumes/openVRE/tools/_ and create a new directory for your tool. F
 mkdir volumes/openVRE/tools/vtk_viewer
 ```
 
+1a. **Move the vtk_viewer_template dir**
+
+An already existing directory for the seqio_tool, rename the directory for the Tool to be available on the platform. 
+
+```bash
+
+mv vtk_viewer_template vtk_viewer
+```
 2. **Create Required Files:**
 Inside the new tool directory, ensure you have the following structure:
 
@@ -64,12 +75,10 @@ In the section where the input files are handled, update the code to dynamically
 
 ```
 <?php if( $_REQUEST["op"] == 0 ) { ?>
-    <div class="col-md-12">
-        <?php
-            // Dynamically fetch file type from the MongoDB collection 'data_type'
-            $fileType = matchFormat_File($tool['input_files']['object_file']['file_type'], $inPaths);
-            InputTool_printSelectFile($tool['input_files']['object_file'], $rerunParams['object_file'], $fileType[0], false, true);
-        ?>
+   <div class="col-md-12">
+						<?php $ff = matchFormat_File($tool['input_files']['3d_object']['file_type'], $inPaths); ?>
+						<?php InputTool_printSelectFile($tool['input_files']['3d_object'], $rerunParams['object_file'], $ff[0], false, true); ?>
+					</div>
     </div>
 <?php } ?>
 ```
@@ -203,47 +212,105 @@ To ensure your tool is integrated properly into the system, you need to add it t
 For example, for the Interactive Visualizer, the MongoDB documents is this one: 
 
 ```
-{
-  "_id": "vtk_viewer",
-  "name": "VTK Viewer",
-  "title": "VTK Object Visualization Tool",
-  "short_description": "Tool for visualizing VTK objects",
-  "long_description": "This tool visualizes VTK object files and supports different input/output formats.",
-  "owner": {
-    "author": "Maria Paola Ferri",
-    "institution": "Barcelona Supercomputing Center",
-    "contact": "maria.ferri@bsc.es"
-  },
-  "status": 1,
-  "external": true,
-  "keywords": ["visualization", "simulation"],
-  "infrastructure": {
-    "memory": 12,
-    "cpus": 4,
-    "interactive": "yes",
-    "executable": "./paraview/bin/pvpython -m paraview.apps.visualizer",
-    "clouds": {
-      "local": {
-        "launcher": "docker_SGE",
-        "default_cloud": false,
-        "queue": "queue.d"
+ {
+    "_id": "vtk_viewer",
+    "name": "VTK Viewer",
+    "title": "VTK Viewer",
+    "short_description": "Interactive viewer",
+    "long_description": "",
+    "url": "http://gitbub.com/mapoferri/Biobb",
+    "publication": "",
+    "owner": {
+      "author": "Maria Paola Ferri",
+      "institution": "Barcelona Supercomputing Center",
+      "contact": "maria.ferri@bsc.es",
+      "url": ""
+    },
+    "status": 1,
+    "external": true,
+    "keywords": [
+      "viewer",
+      "structure"
+    ],
+    "keywords_tool": [],
+    "infrastructure": {
+      "memory": 12,
+      "cpus": 1,
+      "interactive": true,
+      "executable": "bin/pvpython -m paraview.apps.visualizer",
+      "container_image": "paraview_image2",
+      "container_port": "8787",
+      "container_env": {
+        "host": "172.21.0.3",
+        "port": "8787"
+      },
+      "clouds": {
+        "local": {
+          "launcher": "docker_SGE",
+          "default_cloud": true
+        }
+      },
+      "free_port": "9001"
+    },
+    "input_files": [
+      {
+        "name": "object_file",
+        "description": "OBJ / PTH 3D file",
+        "help": "3D files for visualization",
+        "file_type": [
+          "OBJ"
+        ],
+        "data_type": [
+          "3d_simulation",
+          "vertebral_disc_coordinates"
+        ],
+        "required": true,
+        "allow_multiple": false
       }
-    }
-  },
-  "input_files": {
-    "your_input_file_name": {
-      "file_type": ["file_extension_1", "file_extension_2"],
-      "data_type": "object_file"
-    }
-  },
-  "output_files": [
-    {
-      "name": "output_file_name",
-      "file_type": "TXT",
-      "data_type": "output_data_type"
-    }
-  ]
-}
+    ],
+    "input_files_public_dir": []
+    ,
+    "has_custom_viewer": true,
+    "custom_viewer": "3D_Viewer",
+    "custom_viewer_description": "A tool for visualizing 3D structures and analyzing spatial data from the generated PPI network.",
+    "output_files": [
+      {
+        "name": "output",
+        "required": true,
+        "allow_multiple": false,
+        "file": {
+          "file_type": "TXT",
+          "data_type": "variants",
+          "meta_data": {
+            "visible": true,
+            "description": "TXT file containing the variants/genomic ids correlated to the disease.",
+            "tool": "vtk_viewer"
+          }
+        }
+      }
+    ],
+    "sites": [
+      {
+        "status": 1,
+        "site_id": "local"
+      }
+    ],
+    "input_files_combinations": [
+      {
+        "description": "3D Simulations",
+        "input_files": [
+          "3d_simulation",
+          "vertebral_disc_coordinates"
+        ]
+      }
+    ],
+    "input_files_combinations_internal": [
+      {
+        "3d_simulation": "+",
+        "vertebral_disc_coordinates": "+"
+      }
+    ]
+  }
 ```
 > * **Option 2: Add tool manually to tools.json:**
 > >  Open the `front_end/openVRE/install/database/tools.json` file and add the tool configuration, and copy and paste there the same format as the above schema. 
@@ -253,8 +320,12 @@ For example, for the Interactive Visualizer, the MongoDB documents is this one:
 Example of adding a new file type:
 ```
 {
-  "_id": "object_file",
-  "extension": ["PTH", "OBJ", "STL"]
+    "_id": "OBJ",
+    "extension": [
+        "OBJ",
+        "STL",
+        "PTH"
+    ]
 }
 ```
 
@@ -264,9 +335,13 @@ Example of adding a new data type:
 
 ```
 {
-  "_id": "object_file",
-  "name": "Object File",
-  "file_types": ["PTH", "OBJ", "STL"],
+  "_id": "3d_object",
+  "name": "3D Object",
+  "file_types": [
+    "PTH",
+    "OBJ",
+    "STL"
+  ],
   "assembly": []
 }
 ```
