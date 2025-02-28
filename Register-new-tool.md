@@ -338,7 +338,16 @@ For the **seqio_tool* case:
   ]
 }
 ```
-## Step 5: Final Checks and Testing
+
+### Step 5: Restart the MongoDB Service
+
+To update the new MongoDB configuration, it is necessary to restart the service:
+
+```bash
+docker-compose up -d mongo_seed
+```
+
+## Step 6: Final Checks and Testing
 
 1. Ensure that the tool directory is correctly set up with the necessary files and configurations.
 1. Test the tool by submitting a job with a sample FASTA file and ID list, verifying that the output FASTA file is generated correctly.
