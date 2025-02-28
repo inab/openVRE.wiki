@@ -29,6 +29,16 @@ cd volumes/openVRE/tools/
 mkdir seqio_tool
 cd seqio_tool
 ```
+
+2a. **Move the seqio_tool_template dir**
+
+An already existing directory for the seqio_tool, rename the directory for the Tool to be available on the platform. 
+
+```bash
+
+mv seqio_tool_template seqio_tool
+```
+
 3. **Copy the necessary files:**
 * Copy the `input.php` and `output.php `files from the _**tool_skeleton**_ directory into your new **_seqio_tool_** directory.
 * Copy the `assets` directory from _**tool_skeleton**_ to your **_seqio_tool_** directory as well.
@@ -50,7 +60,6 @@ volumes/openVRE/tools/seqio_tool/
 2. **Update the tool ID** at the beginning of the file:
 
 ```
-
 // get tool details
 $toolId = "seqio_tool";
 ```
@@ -62,17 +71,18 @@ $toolId = "seqio_tool";
 4.** Modify the file input handling **(e.g., input_fasta and ids_txt). Update the code like this:
 ```
 <?php if( $_REQUEST["op"] == 0 ) {  ?>
-    <div class="col-md-12">
-        <?php $ff = matchFormat_File($tool['input_files']['input_fasta']['file_type'], $inPaths); ?>
-        <?php InputTool_printSelectFile($tool['input_files']['input_fasta'], $rerunParams['input_fasta'], $ff[0], false, true); ?>
-    </div>
-    <div class="col-md-12">
-        <?php $ff = matchFormat_File($tool['input_files']['ids_txt']['file_type'], $inPaths); ?>
-        <?php InputTool_printSelectFile($tool['input_files']['ids_txt'], $rerunParams['ids_txt'], $ff[0], false, true); ?>
-    </div>
+    <div class="col-md-6">
+						<?php $ff = matchFormat_File($tool['input_files']['input_fasta']['file_type'], $inPaths); ?>
+						<?php InputTool_printSelectFile($tool['input_files']['input_fasta'], $rerunParams['input_fasta'], $ff[0], false, true); ?>
+					</div>
+					<div class="col-md-6">
+						<?php $ff = matchFormat_File($tool['input_files']['ids_txt']['file_type'], $inPaths); ?> 
+						<?php InputTool_printSelectFile($tool['input_files']['ids_txt'], $rerunParams['ids_txt'], $ff[0], false, true); ?>
+					</div>
 <?php } ?>
 ```
-5.** Modify the file types and data types** in MongoDB, which will be used for the `fasta` and `txt` files. These changes are done in MongoDB (described in Step 4).
+
+5.** Modify the file types and data types** in MongoDB, which will be used for the `fasta` and `txt` files, as well as for the outputs. These changes are done in MongoDB (described in Step 4).
 
 
 ## Step 3: Modify assets and HTML (index.html)
@@ -185,78 +195,106 @@ For the **seqio_tool* case:
 
 ```
 {
-  "_id": "seqio_tool",
-  "name": "SEQIO Tool",
-  "title": "SEQIO Tool for FASTA Extraction",
-  "short_description": "A tool for extracting sequences from FASTA files based on IDs.",
-  "long_description": "SEQIO Tool is designed to extract specific sequences from a FASTA file using a list of IDs provided in a separate text file.",
-  "url": "https://example.com/seqio_tool",
-  "publication": "",
-  "owner": {
-    "author": "Maria Paola Ferri",
-    "institution": "Barcelona Supercomputing Center",
-    "contact": "maria.ferri@bsc.es",
-    "url": ""
-  },
-  "status": 1,
-  "external": true,
-  "keywords": ["fasta", "extraction", "sequence"],
-  "infrastructure": {
-    "memory": 12,
-    "cpus": 4,
-    "executable": "/home/vre_template_tool/VRE_RUNNER",
-    "container_image": "mapoferri/techton-seq-tool",
-    "clouds": {
-      "my_on_premises_cloud": {
-        "launcher": "docker_SGE",
-        "default_cloud": true,
-        "queue": "local.q",
-        "executable": "/home/vre_template_tool/VRE_RUNNER",
-        "executable_type": "docker"
-      }
-    }
-  },
-  "input_files": [
-    {
-      "name": "input_fasta",
-      "description": "Input FASTA file containing sequences.",
-      "file_type": ["FASTA"],
-      "data_type": ["sequence_data"],
-      "required": true,
-      "allow_multiple": false
+    "_id": "seqio_tool",
+    "name": "SEQIO Tool",
+    "title": "SEQIO Tool for FASTA Extraction",
+    "short_description": "A tool for extracting sequences from FASTA files based on IDs.",
+    "long_description": "SEQIO Tool is designed to extract specific sequences from a FASTA file using a list of IDs provided in a separate text file.",
+    "url": "https://example.com/seqio_tool",
+    "publication": "",
+    "owner": {
+      "author": "Maria Paola Ferri",
+      "institution": "Barcelona Supercomputing Center",
+      "contact": "maria.ferri@bsc.es",
+      "url": ""
     },
-    {
-      "name": "ids_txt",
-      "description": "Text file containing the IDs of sequences to extract.",
-      "file_type": ["TXT"],
-      "data_type": ["id_list"],
-      "required": true,
-      "allow_multiple": false
-    }
-  ],
-  "output_files": [
-    {
-      "name": "output_fasta",
-      "file_type": "FASTA",
-      "data_type": "extracted_sequences",
-      "meta_data": {
-        "visible": true,
-        "description": "FASTA file containing the extracted sequences based on the provided IDs.",
-        "tool": "seqio_tool"
+    "status": 0,
+    "external": true,
+    "keywords": [
+      "fasta",
+      "extraction",
+      "sequence"
+    ],
+    "infrastructure": {
+      "memory": 12,
+      "cpus": 1,
+      "executable": "/home/vre_template_tool/VRE_RUNNER",
+      "container_image": "seqio_tool",
+      "clouds": {
+        "local": {
+          "launcher": "docker_SGE",
+          "default_cloud": true,
+          "queue": "local.q",
+          "executable": "/home/vre_template_tool/VRE_RUNNER",
+          "executable_type": "docker"
+        }
+      }
+    },
+    "input_files": [
+      {
+        "name": "input_fasta",
+        "description": "Input FASTA file containing sequences.",
+        "help": "Provide the FASTA file from which to extract sequences.",
+        "file_type": [
+          "FASTA"
+        ],
+        "data_type": [
+          "sequence_data"
+        ],
+        "required": true,
+        "allow_multiple": false
       },
-      "required": true,
-      "allow_multiple": false
-    }
-  ],
-  "arguments": [
-    {
-      "name": "min_length",
-      "description": "Minimum length for sequences to be extracted.",
-      "type": "integer",
-      "min": 30,
-      "max": 100
-    }
-  ]
+      {
+        "name": "ids_txt",
+        "description": "Text file containing the IDs of sequences to extract.",
+        "help": "Provide a text file with sequence IDs, one per line.",
+        "file_type": [
+          "TXT"
+        ],
+        "data_type": [
+          "id_list"
+        ],
+        "required": true,
+        "allow_multiple": false
+      }
+    ],
+    "input_files_public_dir": [],
+    "input_files_combinations": [],
+    "arguments": [
+      {
+        "name": "min_lenght",
+        "description": "Minimum length for sequences to be extracted.",
+        "help": "Specify a number between 30 and 100.",
+        "type": "string",
+        "min": 30,
+        "max": 100
+      }
+    ],
+    "has_custom_viewer": false,
+    "output_files": [
+      {
+        "name": "output_fasta",
+        "required": true,
+        "allow_multiple": false,
+        "file": {
+          "file_type": "FASTA",
+          "data_type": "extracted_sequences",
+          "meta_data": {
+            "visible": true,
+            "description": "FASTA file containing the extracted sequences based on the provided IDs.",
+            "tool": "seqio_tool"
+          },
+          "file_path": "output_fasta.fasta"
+        }
+      }
+    ],
+    "sites": [
+      {
+        "site_id": "local",
+        "status": 1
+      }
+    ]
+  }
 }
 ```
 
@@ -286,11 +324,18 @@ For the **seqio_tool* case:
   "_id": "sequence_data",
   "name": "sequence_data",
   "file_types": ["FASTA"]
-},
+}
 {
   "_id": "id_list",
   "name": "id_list",
   "file_types": ["TXT"]
+}
+{
+  "_id": "extracted_sequences",
+  "name": "extracted_sequences",
+  "file_types": [
+    "FASTA"
+  ]
 }
 ```
 ## Step 5: Final Checks and Testing
