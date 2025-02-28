@@ -345,7 +345,15 @@ Example of adding a new data type:
   "assembly": []
 }
 ```
-## Step 5: Test and Verify Tool Integration
+### Step 5: Restart the MongoDB Service
+
+To update the new MongoDB configuration, it is necessary to restart the service:
+
+```bash
+docker-compose up -d mongo_seed
+```
+
+## Step 6: Test and Verify Tool Integration
 
 1. **Verify the Tool in openVRE:**
 * After adding the tool to MongoDB, reload  openVRE service to load the tools configuration.
