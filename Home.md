@@ -79,7 +79,7 @@ Use the step-by-step [installation guide](https://github.com/inab/openVRE/tree/m
 #### Docker-based deployment
 To simplify the installation process, the following repository contains the code for deploying an operational openVRE-based computational platform out of the box. It includes a composition of the minimal dependent [components](#Components) (_i.e._ an authentication service, a local SGE queue system, etc.) along with the openVRE service. 
 
-| Containerized Deployment | [Install.md](https://github.com/inab/dockerized_vre/blob/hpc_access/Install.md) |
+| Containerized Deployment | [Install.md](https://github.com/inab/openVRE-core-dev/blob/techton2025/Install.md) |
 |-------------------------|--------------------------------------------------------|
 
 ### Pluggable resources 
