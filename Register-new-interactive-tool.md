@@ -145,8 +145,8 @@ To ensure your tool is integrated properly into the system, you need to add it t
     "interactive": "yes",  // Whether the tool is interactive
     "executable": "./path/to/executable",  // Path to the executable or script as it is in the Docker container
     **"container_image": "container_image"**, // Make sure to not have the tag specifics, the ":" is not accepted from docker.socket
-    **"container_port": "8787"**, // Internal port
-    **"interactive" : true**, // Boolean
+    **"container_port": "8090"**, // Internal port - HAS TO BE ALWAYS 8090! Make sure to be consistent with its Dockerfile
+    **"interactive" : true**, // Boolean 
     "clouds": {
       "local": {
         "launcher": "docker_SGE",  // Type of launcher (e.g., Docker, SGE)
@@ -242,7 +242,7 @@ For example, for the Interactive Visualizer, the MongoDB documents is this one:
       "container_port": "8787",
       "container_env": {
         "host": "172.21.0.3",
-        "port": "8787"
+        "port": "8090"
       },
       "clouds": {
         "local": {
