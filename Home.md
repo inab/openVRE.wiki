@@ -50,15 +50,6 @@
 
 ---
 
-## What is openVRE
-openVRE is an open-source framework designed to create customizable Virtual Research Environments for data-driven research. It integrates computing, storage, and analytical tools in a unified web-based platform.
-
-## Architecture
-- Modular and microservice-based
-- RESTful API backend
-- Extensible tool and visualization plugin system
-- Integration with containerized environments (e.g., Docker)
-
 ## Installation
 Refer to the [Installation Guide](#installation) for detailed steps on setting up openVRE in your environment.
 
