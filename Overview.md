@@ -1,4 +1,4 @@
-# 1. Overview
+# Overview
 
 This section provides a general understanding of what **openVRE** is, its key features and benefits, and an overview of the system architecture and core components.
 
