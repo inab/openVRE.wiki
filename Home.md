@@ -5,24 +5,24 @@
 >**openVRE** provides a modular, extensible Virtual Research Environment framework for integrating tools, workflows, and data repositories within collaborative scientific infrastructures._
 
 ## Table of Contents
-### [1. Overview](Overview)
+### [Overview](Overview)
 1.1 [What is openVRE](Overview#what-is-openvre)  
 1.2 [Key Features](Overview#key-features)  
 1.3 [Architecture](Overview#architecture)  
 1.4 [Core Components](Overview#core-components)  
 1.5 [Supported Technologies](Overview#supported-technologies)
 
-### [2. Getting Started](Getting-Started)
+### [Getting Started](Getting-Started)
 2.1 [Installation Guide](Getting-Started#installation-guide)  
 2.2 [Configuration](Getting-Started#configuration)  
 2.3 [Quick Start](Getting-Started#quick-start)
 
-### [3. Using openVRE](Using-openVRE)
+### [Using openVRE](Using-openVRE)
 3.1 [User Interface Overview](Using-openVRE#user-interface-overview)  
 3.2 [Running Tools and Workflows](Using-openVRE#running-tools-and-workflows)  
 3.3 [Data and Repository Management](Using-openVRE#data-and-repository-management)
 
-### [4. Extending openVRE](Extending-openVRE)
+### [Extending openVRE](Extending-openVRE)
 4.1 [Bring Your Own Tool (BYOT)](byot)  
 4.2 [Bring Your Own Tool — Dockerized](byot-dockerized)  
 4.3 [Register a New Interactive Tool](register-interactive-tool)  
@@ -31,18 +31,18 @@
 4.6 [Visualizers](Extending-openVRE#visualizers)  
 4.7 [Repository Interfaces](Extending-openVRE#repository-interfaces)
 
-### [5. System Administration](Admin-Guide)
+### [System Administration](Admin-Guide)
 5.1 [User and Permissions Management](Admin-Guide#user-and-permissions-management)  
 5.2 [Monitoring and Logs](Admin-Guide#monitoring-and-logs)  
 5.3 [Updating and Maintenance](Admin-Guide#updating-and-maintenance)  
 5.4 [Backup and Recovery](Admin-Guide#backup-and-recovery)
 
-### [6. Developer Documentation](Developer-Guide)
+### [Developer Documentation](Developer-Guide)
 6.1 [Development Environment Setup](Developer-Guide#development-environment-setup)  
 6.2 [API Reference](Developer-Guide#api-reference)  
 6.3 [Contributing Guidelines](Developer-Guide#contributing-guidelines)
 
-### [7. Additional Resources](Additional-Resources)
+### [Additional Resources](Additional-Resources)
 7.1 [FAQ](Additional-Resources#faq)  
 7.2 [Troubleshooting](Additional-Resources#troubleshooting)  
 7.3 [Citation and Acknowledgements](Additional-Resources#citation-and-acknowledgements)  
@@ -62,30 +62,6 @@ openVRE is an open-source framework designed to create customizable Virtual Rese
 ## Installation
 Refer to the [Installation Guide](#installation) for detailed steps on setting up openVRE in your environment.
 
----
-
-##### Docker-based architecture
-
-The [branch Dockerized](https://github.com/inab/openVRE/tree/dockerized) of the main repository provides a containerized version of openVRE along with the essential components needed to deploy a minimal yet functional computational cloud infrastructure.. While the underlying components for the infrastructure remain the same, they are packaged in a Docker environment for ease of deployment and scalability. The following diagram outlines these components:
-
-![arch_2](https://github.com/inab/openVRE/raw/master/public/assets/layouts/layout/img/wiki/architecture_docker.png)
-
-### Installation
-
-openVRE provides a central manager and a user interface to the _in-premisses_ compute platform. Other components (see [the following section](#Components) ) are also required to build an operational infrastructure.  
-
-#### Manual installation
-Use the step-by-step [installation guide](https://github.com/inab/openVRE/tree/master/install) from the [OpenVRE source code](https://github.com/inab/openVRE) repository. It provide instructions on how to build and start the PHP-based application service.
-
-#### Docker-based deployment
-To simplify the installation process, the following repository contains the code for deploying an operational openVRE-based computational platform out of the box. It includes a composition of the minimal dependent [components](#Components) (_i.e._ an authentication service, a local SGE queue system, etc.) along with the openVRE service. 
-
-| Containerized Deployment | [Install.md](https://github.com/inab/openVRE-core-dev/blob/techton2025/Install.md) |
-|-------------------------|--------------------------------------------------------|
-
-### Pluggable resources 
-
-openVRE supports three distinct types of pluggable software components that can be integrated into a functional VRE in a modular fashion by a VRE administrator. Depending on the implementation method, different tutorials and guidelines are available for integrating these resources.
 
 ### Tools
 
