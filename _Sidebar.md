@@ -3,9 +3,10 @@
 - [Overview](Overview)
   - [What is openVRE](Overview#11-what-is-openvre)
   - [Key Features](Overview#12-key-features)
-  - [Architecture](Overview#13-architecture)
-  - [Core Components](Overview#14-core-components)
-  - [Supported Technologies](Overview#15-supported-technologies)
+  - [Benefits of openVRE](Overview#13-benefits-of-openvre)
+  - [Architecture](Overview#14-architecture)
+  - [Core Components](Overview#15-core-components)
+  - [Supported Technologies](Overview#16-supported-technologies)
 
 - [Bring your own tool](Bring-your-own-tool)
 - [Bring your own tool - Dockerized](Bring-your-own-tool-dockerized)
