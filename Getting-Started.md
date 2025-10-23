@@ -1,9 +1,8 @@
 # Getting Started
 
-This section guides you through installing, configuring, and running **openVRE** for the first time.  
-You can deploy openVRE either manually from source or through a containerized (Docker-based) setup.
+> This section guides you through installing, configuring, and running **openVRE** for the first time.  
+> You can deploy openVRE either manually from source or through a containerized (Docker-based) setup.
 
----
 
 ## 2.1 Installation Guide
 
