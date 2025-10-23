@@ -1,12 +1,11 @@
 ### How to
-
-- [OpenVRE Documentation](https://github.com/inab/openVRE/wiki#openvre-documentation)
+- [OpenVRE Documentation](Home)
 - [Overview](Overview)
-    - [What is openVRE](Overview#what-is-openvre)  
-    - [Key Features](Overview#key-features)
-    - [Architecture](Overview#architecture)  
-    - [Core Components](Overview#core-components)  
-    - [Supported Technologies](Overview#supported-technologies)
+  - [What is openVRE](Overview#11-what-is-openvre)
+  - [Key Features](Overview#12-key-features)
+  - [Architecture](Overview#13-architecture)
+  - [Core Components](Overview#14-core-components)
+  - [Supported Technologies](Overview#15-supported-technologies)
 
 - [Bring your own tool](Bring-your-own-tool)
 - [Bring your own tool - Dockerized](Bring-your-own-tool-dockerized)
