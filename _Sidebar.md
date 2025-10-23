@@ -1,6 +1,6 @@
 ### How to
 
-- [Introduction](home)
+- [openVRE Documentation]([text](https://github.com/inab/openVRE/wiki#openvre-documentation)
 - [Bring your own tool](Bring-your-own-tool)
 - [Bring your own tool - Dockerized](Bring-your-own-tool-dockerized)
 - [Set a new linked account](set-linked-account)
