@@ -1,5 +1,72 @@
 
 ![openvre](https://github.com/inab/openVRE/raw/d7999148241a410065a8aeb8334dbc175b5c0bcf/public/assets/layouts/layout/img/VRE_blue.png)
+# openVRE Documentation
+
+> **openVRE** provides a modular, extensible Virtual Research Environment framework for integrating tools, workflows, and data repositories within collaborative scientific infrastructures.
+
+---
+
+## Table of Contents
+
+### 1. Overview
+- [What is openVRE](#what-is-openvre)
+- [Key Features](#key-features)
+- [Architecture](#architecture)
+- [Core Components](#core-components)
+- [Supported Technologies](#supported-technologies)
+
+### 2. Getting Started
+- [Installation Guide](#installation)
+- [Configuration](#configuration)
+- [Quick Start](#quick-start)
+
+### 3. Using openVRE
+- [User Interface Overview](#user-interface-overview)
+- [Running Tools and Workflows](#running-tools-and-workflows)
+- [Data and Repository Management](#data-and-repository-management)
+
+### 4. Extending openVRE
+- [Bring Your Own Tool (BYOT)](byot.md)
+- [Bring Your Own Tool — Dockerized](byot-dockerized.md)
+- [Register a New Interactive Tool](register-interactive-tool.md)
+- [Register a New Tool](register-tool.md)
+- [Puggable Resources](#puggable-resources)
+- [Visualizers](#visualizers)
+- [Repository Interfaces](#repository-interfaces)
+
+### 5. System Administration
+- [Admin Guide](admin-guide.md)
+- [Managing Users and Permissions](#managing-users-and-permissions)
+- [Monitoring and Logs](#monitoring-and-logs)
+- [Updating and Maintenance](#updating-and-maintenance)
+- [Backup and Recovery](#backup-and-recovery)
+
+### 6. Developer Documentation
+- [Development Environment Setup](#development-environment-setup)
+- [API Reference](#api-reference)
+- [Contributing Guidelines](#contributing-guidelines)
+
+### 7. Additional Resources
+- [FAQ](#faq)
+- [Troubleshooting](#troubleshooting)
+- [Citation and Acknowledgements](#citation-and-acknowledgements)
+- [License](#license)
+
+---
+
+## What is openVRE
+openVRE is an open-source framework designed to create customizable Virtual Research Environments for data-driven research. It integrates computing, storage, and analytical tools in a unified web-based platform.
+
+## Architecture
+- Modular and microservice-based
+- RESTful API backend
+- Extensible tool and visualization plugin system
+- Integration with containerized environments (e.g., Docker)
+
+## Installation
+Refer to the [Installation Guide](#installation) for detailed steps on setting up openVRE in your environment.
+
+---
 
 #### Table of contents
 
