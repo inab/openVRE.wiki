@@ -1,7 +1,7 @@
 
-## 4.1 Tools
+## Tools
 
-### What Are openVRE Tools?
+### 4.1 What Are openVRE Tools?
 
 **openVRE Tools** are modular computational units within the openVRE analysis platform that enable diverse research workflows.  
 Developed by third-party tool developers, these tools can be parameterized by researchers to suit specific project needs.  
@@ -17,16 +17,14 @@ $TOOL_EXECUTABLE                      \
     --in_metadata input_metadata.json \
     --out_metadata manifest_output.json > tool.log 
 ```
-### Types of Tools
+### 4.1.1 Types of Tools
 
 There are two main categories of tools in openVRE:
 
 - **Non-Interactive Tools** — Operate in batch mode without user input. Ideal for large-scale or automated analyses.  
 - **Interactive Tools** — Provide a web-based interface for real-time interaction and visualization of results.
 
----
-
-### How to Bring Your Own Tool
+### 4.1.2 How to Bring Your Own Tool
 
 openVRE supports multiple methods for integrating your own tools:
 
@@ -35,14 +33,13 @@ openVRE supports multiple methods for integrating your own tools:
 
 Each guide provides step-by-step instructions for registration, configuration, and validation within the platform.
 
----
 
 ## 4.2 Repository Interfaces
 
 openVRE provides pre-built **repository interfaces** that allow integration with popular research data storage and sharing services.  
 These interfaces enable seamless transfer, management, and publication of data from within openVRE.
 
-### Supported Repository Interfaces
+### 4.2.1 Supported Repository Interfaces
 
 - **OpenStack Swift Object Storage** — Scalable, distributed storage service used for archiving large research datasets.
 
@@ -60,27 +57,25 @@ These interfaces enable seamless transfer, management, and publication of data f
 
 - **Rclone** *(in progress)* — Command-line tool supporting 40+ cloud storage backends, ideal for syncing and secure data transfers.
 
----
 
 ## 4.3 Puggable Resources
 
 openVRE supports **puggable resources**, which are modular connectors for extending access to external computational, data, or visualization services.  
 Administrators can configure new back ends or link remote HPC/cloud systems, enabling hybrid or distributed computing environments.
 
-### Key Resource Types
+### 4.3.1 Key Resource Types
 
 - Compute resources (local clusters, cloud VMs, HPC systems)  
 - Storage back ends (S3, Swift, WebDAV)  
 - Visualization servers and dashboards  
 
----
 
 ## 4.4 Visualizers
 
 **Visualizers** in openVRE provide graphical interfaces to explore, interpret, and present research results.  
 They are integrated similarly to tools but focus on visualization outputs rather than computation.
 
-### Common Visualizer Examples
+### 4.4.1 Common Visualizer Examples
 
 - Plotly/Dash or Bokeh apps for interactive plots  
 - JupyterLab-based dashboards for exploratory analysis  
@@ -88,7 +83,6 @@ They are integrated similarly to tools but focus on visualization outputs rather
 
 Each visualizer is defined as a standalone service or container that reads the output data and metadata from analytical tools, ensuring reproducibility and interactive accessibility.
 
----
 
 ## 4.5 Related Topics
 
