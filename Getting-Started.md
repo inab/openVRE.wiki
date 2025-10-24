@@ -27,7 +27,7 @@ For a full-scale production deployment of openVRE, follow these steps:
 
 | Deployment Method | Documentation |
 |--------------------|---------------|
-| **Containerized ** | [Install.md](https://github.com/inab/openVRE/tree/main/Install.md) |
+| **Containerized** | [Install.md](https://github.com/inab/openVRE/tree/main/Install.md) |
 
 ## 2.3 Development Tutorial
 <a name="development-tutorial"></a>
@@ -43,8 +43,8 @@ This includes the openVRE core service and all **minimal dependencies** — auth
 Example quick start:
 ```bash
 # Clone the Dockerized branch
-git clone -b dockerized https://github.com/inab/openVRE.git
-cd openVRE
+git clone  https://github.com/inab/openVRE-core-dev.git
+cd openVRE-core-dev
 
 # Build and start containers
 docker compose build
