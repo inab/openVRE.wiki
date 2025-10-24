@@ -4,9 +4,9 @@ This section covers additional **optional** configurations for system administra
 
 ---
 
-## Apply Manual SGE Configuration
+## 5.1  Apply Manual SGE Configuration
 
-### sgecore username
+### 5.1.1 sgecore username
 
 Before initializing the SGE configuration to recognize jobs sent from the front-end, retrieve the front-end Docker hostname if uncertain:
 
@@ -21,7 +21,7 @@ qconf -as ${FRONT_END_HOSTNAME}
 qconf -mconf   # change UID from 1000 to 33
 ```
 
-### sgecore Docker usage permissions
+### 5.1.2 sgecore Docker usage permissions
 ```bash
 groupmod -g 120 docker    # or adjust to your system's Docker group
 usermod -aG docker application
@@ -30,7 +30,7 @@ chown root:docker /var/run/docker.sock
 chmod 660 /var/run/docker.sock
 ```
 
-## Keycloak Configuration
+## 5.2 Keycloak Configuration
 Ensure the user and secret in Keycloak match your `.env` file configuration.
 Some systems may require allowing Keycloak access through _iptables_:
 
@@ -44,12 +44,12 @@ http(s)://{$FQDN_HOST}/auth/admin
 ```
 Update the `.env` with the credentials to enable VRE access.
 
-## HashiCorp Vault Configuration
+## 5.3 HashiCorp Vault Configuration
 
-### Keycloak Integration for Vault
+### 5.3.1 Keycloak Integration for Vault
 This guide explains how to configure a Keycloak client to enable interaction between HashiCorp Vault and Keycloak for authentication and authorization using JWT tokens.
 
-#### Step 1: Configure Your Keycloak Client
+#### Configure Your Keycloak Client
 
 1. **Log in to the Keycloak admin console** through *http://localhost:9099/auth* and navigate to your realm.
 
@@ -76,7 +76,7 @@ This guide explains how to configure a Keycloak client to enable interaction bet
 
 4. **Save the changes** to the client configuration to ensure the URIs are authorized by Keycloak.
 
-#### Step 2: Create a New Client for Vault
+#### Create a New Client for Vault
 
 To enable Vault to authenticate and authorize users via Keycloak, create a new dedicated Keycloak client for Vault.
 
@@ -133,7 +133,7 @@ mv public-key.pem config/
 6. Make sure that the key was saved in the *vault/config/* dir.
 
 
-### Vault GUI unseal
+### 5.3.2 Vault GUI unseal
 
 First time Vault is up, it is possible to access and explore the Vault via the UI.
 
@@ -185,7 +185,7 @@ Rest of the configuration could be done manually.
 
 
 
-### Vault manual unseal
+### 5.3.3 Vault manual unseal
 
 First time Vault up, access the containers in *interactive* mode, to execute the init and save elsewhere the 'Unseal keys' just generated:
 
@@ -200,7 +200,7 @@ docker exec -ti vault-server vault operator unseal SECRET_KEY1
 docker exec -ti vault-server vault operator unseal SECRET_KEY2
 docker exec -ti vault-server vault operator unseal SECRET_KEY3
 ```
-### Vault manual setup
+### 5.3.4 Vault manual setup
 
 Considering an external JWT Authorization Token service as a middle identification layer to access the Vault and its secrets, it has to be properly registered.
 Here are the command to follow to instatiate a JWT Authorization service for Keycloak: 
@@ -232,4 +232,3 @@ vault secrets enable -path=secret/mysecret kv-v2
 
 
 ```
-> 
