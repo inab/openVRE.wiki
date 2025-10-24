@@ -7,9 +7,9 @@
   - [Core Components](Overview#15-core-components)
   - [Supported Technologies](Overview#16-supported-technologies)
 - [Getting Started](Getting-Started)
-  - [2.1 Installation Guide](Getting-Started#installation-guide)
-  - [2.2 Production Tutorial](Getting-Started#production-tutorial)
-  - [2.3 Development Tutorial](Getting-Started#development-tutorial)
+  - [2.1 Installation Guide](Getting-Started#21-installation-guide)
+  - [2.2 Production Tutorial](Getting-Started#22-production-tutorial)
+  - [2.3 Development Tutorial](Getting-Started#23-development-tutorial)
 
 - [Using openVRE](Using-openVRE)
   - [User Interface Overview](Using-openVRE#user-interface-overview)
