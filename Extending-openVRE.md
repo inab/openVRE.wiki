@@ -94,11 +94,4 @@ For further extensions and configuration details, see:
 - [Register a New Linked Site](Add-new-linked-site)  
 - [Set a New Linked Account](set-linked-account)
 - [Graphic Configuration](graphic-configuration)
----
 
-### ✅ Notes
-
-- Each `##` corresponds to the numbering in your Wiki (`4.1`, `4.2`, etc.), matching the sidebar references.  
-- All internal links (e.g., `Bring-your-own-tool`, `Register-new-tool`) align with your Wiki page titles.  
-- Headings and anchors follow GitHub’s automatic anchor rules (for example, `## 4.2 Repository Interfaces` → `#42-repository-interfaces`).  
-- Code and images render cleanly in GitHub’s Wiki viewer.
