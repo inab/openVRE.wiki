@@ -41,6 +41,6 @@
 
 - [Additional Resources](Additional-Resources)
   - [FAQ](Additional-Resources#faq)
-  - [Troubleshooting](Additional-Resources#troubleshooting)
+  - [Troubleshooting](Additional-Resources#61-troubleshooting)
   - [Citation and Acknowledgements](Additional-Resources#citation-and-acknowledgements)
   - [License](Additional-Resources#license)
