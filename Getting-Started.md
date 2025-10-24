@@ -1,7 +1,7 @@
 # Getting Started
 
 > This section guides you through installing, configuring, and running **openVRE** for the first time.  
-> You can deploy openVRE in a containerized (Docker-based) setup, via the production reference tutorial[Production Tutorial](Getting-started#production-tutorial), or for a quicker version, the development tutorial [Development Tutorial](Getting-started#development-tutorial).
+> You can deploy openVRE in a containerized (Docker-based) setup, via the [Production Tutorial](Getting-started#production-tutorial), or for a quicker version, the [Development Tutorial](Getting-started#development-tutorial).
 
 ## 2.1 Installation Guide
 
@@ -24,10 +24,16 @@ While the underlying architecture remains identical to a manual installation (ht
 - Allows local testing before moving to production infrastructure  
 
 
-### 🚀 Docker-Based Deployment - _(Recommended)_
+## 2.2 Production Tutorial
+<a name="production-tutorial"></a>
+Step-by-step instructions to deploy openVRE in a production environment, including scaling and monitoring best practices.
 
-To simplify setup, an out-of-the-box containerized deployment is available.  
-This includes the openVRE core service and all **minimal dependencies** — authentication, local SGE queue, MongoDB, and other components required for an operational VRE.
+
+## 2.3 Development Tutorial
+<a name="development-tutorial"></a>
+
+For quick local setup and testing, you can deploy an out-of-the-box, containerized openVRE instance.  
+This includes the openVRE core service and all **minimal dependencies** — authentication, local SGE queue, MongoDB, and other essential components.
 
 | Deployment Method | Documentation |
 |--------------------|---------------|
@@ -45,7 +51,7 @@ docker compose up -d
 
 # Access the interface
 open http://localhost:8080
-
+```
 --- 
 
 ### Manual Installation - _(Deprecated)_
