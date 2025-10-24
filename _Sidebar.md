@@ -40,7 +40,7 @@
     - [Vault Manual Setup](Admin-Guide#53-4-vault-manual-setup)
 
 - [Additional Resources](Additional-Resources)
-  - [FAQ](Additional-Resources#faq)
-  - [Troubleshooting](Additional-Resources#61-troubleshooting)
-  - [Citation and Acknowledgements](Additional-Resources#citation-and-acknowledgements)
-  - [License](Additional-Resources#license)
+  - [FAQ](Additional-Resources#61-faq)
+  - [Troubleshooting](Additional-Resources#62-troubleshooting)
+  - [Citation and Acknowledgements](Additional-Resources#63-citation-and-acknowledgements)
+  - [License](Additional-Resources#64-license)
