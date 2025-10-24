@@ -1,8 +1,7 @@
 # Getting Started
 
 > This section guides you through installing, configuring, and running **openVRE** for the first time.  
-> You can deploy openVRE either manually from source or through a containerized (Docker-based) setup.
-
+> You can deploy openVRE in a containerized (Docker-based) setup, via the production reference tutorial[Production Tutorial](Getting-started#production-tutorial), or for a quicker version, the development tutorial [Development Tutorial](Getting-started#development-tutorial).
 
 ## 2.1 Installation Guide
 
@@ -11,9 +10,9 @@ Several additional components (see the [Core Components](Overview#14-core-compon
 
 ### 🐋 Docker-Based Architecture
 
-The [Dockerized branch](https://github.com/inab/openVRE/tree/dockerized) of the main repository includes a **containerized version of openVRE** along with all essential services needed to deploy a minimal yet functional computational infrastructure.
+The [openVRE main branch](https://github.com/inab/openVRE/tree/main) provides the **standard, containerized version of openVRE**, including all essential services required to deploy a fully functional computational infrastructure.
 
-While the underlying architecture remains identical to a manual installation, this version packages all components into Docker containers for **ease of deployment, portability, and scalability**.
+While the underlying architecture remains identical to a manual installation (https://github.com/inab/openVRE/tree/legacy), this version packages all components into Docker containers for **ease of deployment, portability, and scalability**.
 
 ![docker-architecture](https://github.com/inab/openVRE/raw/master/public/assets/layouts/layout/img/wiki/architecture_docker.png)
 
@@ -24,23 +23,8 @@ While the underlying architecture remains identical to a manual installation, th
 - Facilitates updates and scaling through `docker-compose`  
 - Allows local testing before moving to production infrastructure  
 
----
 
-### 🧰 Manual Installation
-
-For environments where containerization is not possible, you can follow the **manual installation guide** provided in the main repository:
-
-📄 [Step-by-step installation instructions](https://github.com/inab/openVRE/tree/master/install)  
-📦 [openVRE source code repository](https://github.com/inab/openVRE)
-
-This guide details how to:
-- Build the PHP-based web service  
-- Configure backend connections (databases, queues, authentication services)  
-- Start and verify the platform components manually  
-
----
-
-### 🚀 Docker-Based Deployment (Recommended)
+### 🚀 Docker-Based Deployment - _(Recommended)_
 
 To simplify setup, an out-of-the-box containerized deployment is available.  
 This includes the openVRE core service and all **minimal dependencies** — authentication, local SGE queue, MongoDB, and other components required for an operational VRE.
@@ -61,3 +45,18 @@ docker compose up -d
 
 # Access the interface
 open http://localhost:8080
+
+--- 
+
+### Manual Installation - _(Deprecated)_
+
+For environments where containerization is not possible, you can follow the **manual installation guide** provided in the main repository:
+
+📄 [Step-by-step installation instructions](https://github.com/inab/openVRE/tree/legacy/install)  
+📦 [openVRE source code repository](https://github.com/inab/openVRE/tree/legacy)
+
+This guide details how to:
+- Build the PHP-based web service  
+- Configure backend connections (databases, queues, authentication services)  
+- Start and verify the platform components manually  
+
