@@ -1,4 +1,8 @@
+> **Note:** This integration tool tutorial and method is not longer maintained. Please refer to the official dockerized version tutorial [Bring your own tool dockerized](bring-your-own-tool-dockerized)
+
 Virtual Research Environments integrate tools and pipelines to enforce a research community. We offer the possibility to integrate your application in one of these analytical platforms. Please, read though this documentation and **contact us for any doubt** or suggestion you may have. 
+
+***
 
 #### Table of contents
 * [Why?](#why)
