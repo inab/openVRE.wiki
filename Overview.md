@@ -9,7 +9,7 @@ It provides the frameworks, tools, and compute infrastructure needed to rapidly 
 
 ![homepage](https://github.com/inab/openVRE/blob/master/public/assets/layouts/layout/img/wiki/mugvre_screenshot.png)
 
----
+
 
 ## 1.2 Key Features
 
@@ -28,7 +28,7 @@ It provides the frameworks, tools, and compute infrastructure needed to rapidly 
 - **Data Sharing and Publication Support**  
   Built-in features for publishing and sharing datasets — including support for long-term repositories like **B2SHARE** — simplify the process of making research outputs FAIR (Findable, Accessible, Interoperable, Reusable).
 
----
+
 
 ## 1.3 Benefits of openVRE
 
@@ -37,7 +37,7 @@ It provides the frameworks, tools, and compute infrastructure needed to rapidly 
 - **Enhanced Collaboration** — Built-in tools for data and workflow sharing support teamwork across institutions and geographical boundaries.  
 - **Improved Data Governance** — Features like data versioning, access control, and provenance tracking enhance reproducibility and compliance with FAIR data principles.
 
----
+
 
 ## 1.4 Architecture
 
@@ -52,16 +52,15 @@ Jobs are executed in **isolated containers or virtual machines (VMs)** that dyna
 
 All integrated tools adhere to the common structure defined by the [openvre-tool-api](https://github.com/inab/openvre-tool-api), enabling the openVRE core to trigger and manage them uniformly.
 
----
 
 ## 1.5 Core Components
 
-### 🧩 Virtual Research Environment
+### Virtual Research Environment
 The VRE provides a digital workspace supporting the entire research lifecycle. It combines user interfaces, tools, and data management features to enable online collaborative research.
 
----
 
-### ⚙️ Job Schedulers
+
+### Job Schedulers
 
 openVRE integrates with well-known workload managers to handle **job scheduling** and **resource allocation** in compute clusters.
 
@@ -76,29 +75,26 @@ PMES handles remote job execution through the **Open Cloud Computing Interface (
 
 ![arch_2](https://github.com/inab/openVRE/raw/master/public/assets/layouts/layout/img/wiki/launchers.png)
 
----
 
-### 🗄️ Tools Database (MongoDB)
+
+### Tools Database (MongoDB)
 **MongoDB** serves as the main database, storing user data, job metadata, and tool configurations.  
 Its flexible schema supports dynamic data modeling, essential for diverse computational workflows.  
 MongoDB ensures fast retrieval and scalability across large-scale data analyses and visualizations.
 
----
 
-### 🔐 Authentication and Authorization (Keycloak)
+### Authentication and Authorization (Keycloak)
 **Keycloak** manages secure authentication and role-based access control.  
 It can be deployed locally or integrated with an external identity provider.  
 Keycloak ensures that only authorized users can access specific functionalities, datasets, and tools.
 
----
 
-### 🧰 Credentials Vault (HashiCorp Vault)
+### Credentials Vault (HashiCorp Vault)
 **Vault** securely stores API keys, credentials, and tokens required to access compute environments or external databases.  
 It provides strong encryption, dynamic secrets, and fine-grained access policies to protect sensitive credentials.
 
----
 
-### 🔬 Analysis Tools (openvre-tool-api)
+### Analysis Tools (openvre-tool-api)
 Analysis tools and workflows follow the structure defined by the **[openvre-tool-api](https://github.com/inab/openvre-tool-api)**.  
 This Python-based framework standardizes tool integration and execution by providing:
 - A consistent command-line interface (CLI)
@@ -106,7 +102,7 @@ This Python-based framework standardizes tool integration and execution by provi
 - Automatic parsing and result collection
 
 This design allows the openVRE backend to uniformly manage third-party tools developed by researchers, bioinformaticians, and domain experts.
-
+> **Note:** For more details on how to develop or register new tools, see the section [**Extending openVRE**](Extending-openVRE).
 ---
 
 ### 1.6 Supported Technologies (optional section)
