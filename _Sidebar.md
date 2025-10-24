@@ -29,11 +29,7 @@
   - [Repository Interfaces](Extending-openVRE#repository-interfaces)
 
 - [System Administration](Admin-Guide)
-  - [User and Permissions Management](Admin-Guide#user-and-permissions-management)
-  - [Monitoring and Logs](Admin-Guide#monitoring-and-logs)
-  - [Updating and Maintenance](Admin-Guide#updating-and-maintenance)
-  - [Backup and Recovery](Admin-Guide#backup-and-recovery)
-
+ 
 - [Developer Documentation](Developer-Guide)
   - [Development Environment Setup](Developer-Guide#development-environment-setup)
   - [API Reference](Developer-Guide#api-reference)
