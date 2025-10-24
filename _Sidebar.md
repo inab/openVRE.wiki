@@ -8,8 +8,8 @@
   - [Supported Technologies](Overview#16-supported-technologies)
 - [Getting Started](Getting-Started)
   - [2.1 Installation Guide](Getting-Started#installation-guide)
-  - [2.2 Configuration](Getting-Started#configuration)
-  - [2.3 Quick Start](Getting-Started#quick-start)
+  - [2.2 Production Tutorial](Getting-Started#production-tutorial)
+  - [2.3 Development Tutorial](Getting-Started#development-tutorial)
 
 - [Using openVRE](Using-openVRE)
   - [User Interface Overview](Using-openVRE#user-interface-overview)
