@@ -99,7 +99,7 @@ For further extensions and configuration details, see:
 - [Implement a New Data Interface](Add-your-own-data)  
 - [Register a New Linked Site](Add-new-linked-site)  
 - [Set a New Linked Account](set-linked-account)
-
+- [Graphic Configuration](graphic-configuration)
 ---
 
 ### ✅ Notes
