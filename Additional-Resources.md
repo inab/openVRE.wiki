@@ -45,7 +45,6 @@ sudo timedatectl set-timezone Europe/Madrid
 
 Information on how to cite the platform, and acknowledgement of contributors or funding sources.
 
----
 
 ## 7.4 License
 
