@@ -28,8 +28,21 @@
   - [Visualizers](Extending-openVRE#visualizers)
   - [Repository Interfaces](Extending-openVRE#repository-interfaces)
 
-- [System Administration](Admin-Guide)
- 
+- [Admin-Specific Configuration](Admin-Guide)
+  - [Apply Manual SGE Configuration](Admin-Guide#55-apply-manual-sge-configuration)
+    - [sgecore username](Admin-Guide#55-1-sgecore-username)
+    - [sgecore Docker usage permissions](Admin-Guide#55-2-sgecore-docker-usage-permissions)
+  - [Keycloak Configuration](Admin-Guide#55-4-keycloak-configuration)
+    - [Allowing Keycloak through iptables](Admin-Guide#55-5-allowing-keycloak-through-iptables)
+    - [Retrieve Client ID and Secret](Admin-Guide#55-6-retrieve-client-id-and-secret)
+    - [Update .env file](Admin-Guide#55-7-update-env-file)
+  - [HashiCorp Vault Configuration](Admin-Guide#55-8-hashicorp-vault-configuration)
+    - [Keycloak Integration for Vault](Admin-Guide#55-9-keycloak-integration-for-vault)
+    - [Vault GUI Unseal](Admin-Guide#55-13-vault-gui-unseal)
+    - [Vault Manual Unseal](Admin-Guide#55-14-vault-manual-unseal)
+    - [Vault Manual Setup](Admin-Guide#55-15-vault-manual-setup)
+
+
 - [Developer Documentation](Developer-Guide)
   - [Development Environment Setup](Developer-Guide#development-environment-setup)
   - [API Reference](Developer-Guide#api-reference)
