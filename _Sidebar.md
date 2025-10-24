@@ -25,7 +25,7 @@
   - [Puggable Resources](Extending-openVRE#43-puggable-resources)
     - [Key Resource Types](Extending-openVRE#43-1-key-resource-types)
   - [Visualizers](Extending-openVRE#44-visualizers)
-  - [Related Topics]((#45-related-topics)
+  - [Related Topics](Extending-openVRE#45-related-topics)
     - [Register a New Interactive Tool](Register-new-interactive-tool)
     - [Register a New Tool](Register-new-tool)
     - [Implement a New Data Interface](Add-your-own-data)
