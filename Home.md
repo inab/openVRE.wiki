@@ -42,16 +42,11 @@
  5.3 [Updating and Maintenance](Admin-Guide#updating-and-maintenance)  
  5.4 [Backup and Recovery](Admin-Guide#backup-and-recovery)
 
-**[Developer Documentation](Developer-Guide)**  
- 6.1 [Development Environment Setup](Developer-Guide#development-environment-setup)  
- 6.2 [API Reference](Developer-Guide#api-reference)  
- 6.3 [Contributing Guidelines](Developer-Guide#contributing-guidelines)
-
 **[Additional Resources](Additional-Resources)**  
- 7.1 [FAQ](Additional-Resources#faq)  
- 7.2 [Troubleshooting](Additional-Resources#troubleshooting)  
- 7.3 [Citation and Acknowledgements](Additional-Resources#citation-and-acknowledgements)  
- 7.4 [License](Additional-Resources#license)
+ 6.1 [FAQ](Additional-Resources#faq)  
+ 6.2 [Troubleshooting](Additional-Resources#troubleshooting)  
+ 6.3 [Citation and Acknowledgements](Additional-Resources#citation-and-acknowledgements)  
+ 6.4 [License](Additional-Resources#license)
 
 ## Installation
 Refer to the [Installation Guide](#installation) for detailed steps on setting up openVRE in your environment.
