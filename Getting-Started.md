@@ -38,7 +38,7 @@ This includes the openVRE core service and all **minimal dependencies** — auth
 
 | Deployment Method | Documentation |
 |--------------------|---------------|
-| **Containerized (Recommended)** | [Install.md](https://github.com/inab/openVRE-core-dev/master/Install.md) |
+| **Containerized (Recommended)** | [Install.md](https://github.com/inab/openVRE-core-dev/blob/master/Install.md) |
 
 Example quick start:
 ```bash
@@ -47,11 +47,10 @@ git clone  https://github.com/inab/openVRE-core-dev.git
 cd openVRE-core-dev
 
 # Build and start containers
-docker compose build
 docker compose up -d
 
 # Access the interface
-open http://localhost:8080
+open http://localhost:8088
 ```
 --- 
 
