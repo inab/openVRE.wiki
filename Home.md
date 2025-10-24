@@ -26,15 +26,23 @@
  3.1 [User Interface Overview](Using-openVRE#user-interface-overview)  
  3.2 [Running Tools and Workflows](Using-openVRE#running-tools-and-workflows)  
  3.3 [Data and Repository Management](Using-openVRE#data-and-repository-management)
-
+ 
 **[Extending openVRE](Extending-openVRE)**  
- 4.1 [Bring Your Own Tool (BYOT)](byot)  
- 4.2 [Bring Your Own Tool — Dockerized](byot-dockerized)  
- 4.3 [Register a New Interactive Tool](register-interactive-tool)  
- 4.4 [Register a New Tool](register-tool)  
- 4.5 [Puggable Resources](Extending-openVRE#puggable-resources)  
- 4.6 [Visualizers](Extending-openVRE#visualizers)  
- 4.7 [Repository Interfaces](Extending-openVRE#repository-interfaces)
+ 4.1 [Tool](Extending-openVRE#what-are-openvre-tools)  
+  4.1.1 [Types of Tools](Extending-openVRE#types-of-tools)  
+  4.1.2 [How to Bring Your Own Tool](Extending-openVRE#how-to-bring-your-own-tool)  
+ 4.2 [Repository Interfaces](Extending-openVRE#repository-interfaces)  
+  4.2.1 [Supported Repository Interfaces](Extending-openVRE#supported-repository-interfaces)  
+ 4.3 [Puggable Resources](Extending-openVRE#puggable-resources)  
+  4.3.1 [Key Resource Types](Extending-openVRE#key-resource-types)  
+ 4.4 [Visualizers](Extending-openVRE#visualizers)  
+ 4.5 [Related Topics](Extending-openVRE#related-topics)  
+  4.5.1 [Register a New Interactive Tool](Register-new-interactive-tool)  
+  4.5.2 [Register a New Tool](Register-new-tool)  
+  4.5.3 [Implement a New Data Interface](Add-your-own-data)  
+  4.5.4 [Register a New Linked Site](Add-new-linked-site)  
+  4.5.5 [Set a New Linked Account](set-linked-account)  
+  4.5.6 [Graphic Configuration](graphic-configuration)
 
 **[System Administration](Admin-Guide)**  
  5.1 [User and Permissions Management](Admin-Guide#user-and-permissions-management)  
