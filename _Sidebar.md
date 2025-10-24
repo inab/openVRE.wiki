@@ -17,7 +17,7 @@
   - [Data and Repository Management](Using-openVRE#data-and-repository-management)
 
 - [Extending openVRE](Extending-openVRE)
-  - [Tool](Extending-openVRE#41-what-are-openvre-tools)
+  - [Tools](Extending-openVRE#41-what-are-openvre-tools)
     - [Types of Tools](Extending-openVRE#41-1-types-of-tools)
     - [How to Bring Your Own Tool](Extending-openVRE#41-2-how-to-bring-your-own-tool)
   - [Repository Interfaces](Extending-openVRE#42-repository-interfaces)
@@ -25,6 +25,7 @@
   - [Puggable Resources](Extending-openVRE#43-puggable-resources)
     - [Key Resource Types](Extending-openVRE#43-1-key-resource-types)
   - [Visualizers](Extending-openVRE#44-visualizers)
+    - [Common Visualizers Examples](Extending-openVRE#44-1-common-visualizers-examples)
   - [Related Topics](Extending-openVRE#45-related-topics)
     - [Register a New Interactive Tool](Register-new-interactive-tool)
     - [Register a New Tool](Register-new-tool)
