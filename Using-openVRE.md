@@ -47,6 +47,9 @@ Users can import or upload data into their workspace using three available optio
 <p align="center"><img width="75%" alt="5" src="https://github.com/user-attachments/assets/2490d67a-1296-43bd-98ae-698ae73f0667" /></p>
 
 
+> For further development details, in admin mode, check the
+
+
 ## 3.3 Running Tools and Workflows
 
 In the **“Run Tool”** section, users select appropriate analysis tools or workflows filtered by keywords or categories, accompanied by brief descriptions of their functions.  The user can select the tool from the main landing page, from the box visual representation system. In the image, the tool selected is the example tool SEQio for retrieval of specific FASTA sequence from a larger file.
@@ -60,3 +63,5 @@ Upon selection, users configure tool-specific input parameters, computational se
 After job submission, the platform returns users to their workspace, where real-time status updates and execution summaries provide ongoing monitoring and result access. These are going to be saved consistently on the User workspace, but if the analysis has been carried out in anonymous user mode, then the results are not persistent and should be consulted in that very session.
 
 <p align="center"><img width="75%" alt="15" src="https://github.com/user-attachments/assets/cab30520-a3b2-43cb-9883-d15611592708" /></p>
+
+> For further development details, in admin mode, check the [Bring your own tool](Bring-your-own-tool-dockerized) session, on how to add tools to the openVRE.
