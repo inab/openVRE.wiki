@@ -86,7 +86,7 @@ Each visualizer is defined as a standalone service or container that reads the o
 
 ## 4.5 Related Topics
 
-For further extensions and configuration details, see:
+For further extensions and configuration details on the admin development side, see:
 
 - [Register a New Tool](Register-new-tool)  
 - [Register a New Interactive Tool](Register-new-interactive-tool)  
