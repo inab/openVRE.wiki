@@ -97,5 +97,5 @@ For further extensions and configuration details on the admin development side, 
 
 
 <p align="center">
-⬅️ <a href="Using-openvre">Previous: Using openVRE</a> | <a href="Admin-Configuration">Next: Admin Configuration →</a>
+⬅️ <a href="Using-openvre">Previous: Using openVRE</a> | <a href="Admin-Guide">Next: Admin Guide →</a>
 </p>
