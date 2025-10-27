@@ -118,5 +118,5 @@ This design allows the openVRE backend to uniformly manage third-party tools dev
 ---
 
 <p align="center">
-⬅️ <a href="Home">Previous: Home</a> | <a href="Getting-Started">Next: Getting Started →</a>
+⬅️ <a href="Home">Previous: Home</a> | <a href="Getting-Started">Next: Getting Started </a> ➡️
 </p>
