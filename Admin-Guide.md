@@ -233,5 +233,5 @@ vault secrets enable -path=secret/mysecret kv-v2
 
 ```
 <p align="center">
-⬅️ <a href="Extending-openvre">Previous: Extending openVRE</a> | <a href="Admin-Guide">Next: Admin Guide </a> ➡️
+⬅️ <a href="Extending-openvre">Previous: Extending openVRE</a> | <a href="Additional-resources">Next: Additional Resources </a> ➡️
 </p>
