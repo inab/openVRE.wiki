@@ -47,7 +47,7 @@ Users can import or upload data into their workspace using three available optio
 <p align="center"><img width="75%" alt="5" src="https://github.com/user-attachments/assets/2490d67a-1296-43bd-98ae-698ae73f0667" /></p>
 
 
-> For further development details, in admin mode, check the
+> For further development details, in admin mode, check the [Implement a New Data Interface](Add-your-own-data), [Register a New Linked Site](Add-new-linked-site) and [Set a New Linked Account](set-linked-account) to add and register properly to the platform new computational and data sites. 
 
 
 ## 3.3 Running Tools and Workflows
