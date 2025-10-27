@@ -61,7 +61,7 @@ Refer to the [Installation Guide](#installation) for detailed steps on setting u
 ---
 
 <p align="center">
-⬅️ <a href="Home">Previous: Home</a> | <a href="Overview">Next: Overview →</a>
+⬅️ <a href="Home">Previous: Home</a> | <a href="Overview">Next: Overview</a> ➡️
 </p>
 
 
