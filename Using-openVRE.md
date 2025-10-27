@@ -64,4 +64,4 @@ After job submission, the platform returns users to their workspace, where real-
 
 <p align="center"><img width="75%" alt="15" src="https://github.com/user-attachments/assets/cab30520-a3b2-43cb-9883-d15611592708" /></p>
 
-> For further development details, in admin mode, check the [Bring your own tool](Bring-your-own-tool-dockerized) session, on how to add tools to the openVRE.
+> For further development details, in admin mode, check the [Bring your own tool](Bring-your-own-tool-dockerized) session, on how to conifgure and set up tools for the openVRE, and [register a new tool](Register-new-tool) and/or [register an interactive one](Register-new-interactive-tool), on how to register the tools properly to the platform.
