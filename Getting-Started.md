@@ -1,5 +1,3 @@
-# Getting Started
-
 > This section guides you through installing, configuring, and running **dockerized openVRE** for the first time.  
 > You can deploy openVRE via the [Production Tutorial](#production-tutorial) or for quick local testing via the [Development Tutorial](#development-tutorial).
 
