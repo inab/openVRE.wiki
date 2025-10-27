@@ -117,4 +117,6 @@ This design allows the openVRE backend to uniformly manage third-party tools dev
 
 ---
 
-📘 Return to the [Home](Home) page or continue to [2. Getting Started](Getting-Started).
+<p align="center">
+⬅️ <a href="Home">Previous: Home</a> | <a href="Getting-Started">Next: Getting Started →</a>
+</p>
