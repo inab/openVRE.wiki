@@ -24,8 +24,8 @@
 
 **[Using openVRE](Using-openVRE)**  
  3.1 [User Interface Overview](Using-openVRE#user-interface-overview)  
- 3.2 [Running Tools and Workflows](Using-openVRE#running-tools-and-workflows)  
- 3.3 [Data and Repository Management](Using-openVRE#data-and-repository-management)
+ 3.2 [Data and Repository Management](Using-openVRE#data-and-repository-management)  
+ 3.3 [Running Tools and Workflows](Using-openVRE#running-tools-and-workflows)
  
 **[Extending openVRE](Extending-openVRE)**  
  4.1 [Tool](Extending-openVRE#what-are-openvre-tools)  
