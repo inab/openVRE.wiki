@@ -64,3 +64,6 @@ This guide details how to:
 - Configure backend connections (databases, queues, authentication services)  
 - Start and verify the platform components manually  
 
+<p align="center">
+⬅️ <a href="Overview">Previous: Overview</a> | <a href="Using-openvre">Next: Using OpenVRE →</a>
+</p>
