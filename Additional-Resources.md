@@ -49,4 +49,6 @@ Information on how to cite the platform, and acknowledgement of contributors or 
 ## 6.4 License
 
 Details on the licensing of the platform, data, and software components.
-
+<p align="center">
+⬅️ <a href="Adming-Guide">Previous: Admin Guide</a>
+</p>
