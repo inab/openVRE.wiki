@@ -12,9 +12,9 @@
   - [2.3 Development Tutorial](Getting-Started#23-development-tutorial)
 
 - [Using openVRE](Using-openVRE)
-  - [User Interface Overview](Using-openVRE#user-interface-overview)
-  - [Data and Repository Management](Using-openVRE#data-and-repository-management)
-  - [Running Tools and Workflows](Using-openVRE#running-tools-and-workflows)
+  - [User Interface Overview](Using-openVRE#31-user-interface-overview)
+  - [Data and Repository Management](Using-openVRE#32-data-and-repository-management)
+  - [Running Tools and Workflows](Using-openVRE#33-running-tools-and-workflows)
   
 
 - [Extending openVRE](Extending-openVRE)
