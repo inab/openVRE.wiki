@@ -95,3 +95,7 @@ For further extensions and configuration details on the admin development side, 
 - [Set a New Linked Account](set-linked-account)
 - [Graphic Configuration](graphic-configuration)
 
+
+<p align="center">
+⬅️ <a href="Using-openvre">Previous: Using openVRE</a> | <a href="Admin-Configuration">Next: Admin Configuration →</a>
+</p>
