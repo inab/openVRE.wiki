@@ -68,5 +68,5 @@ After job submission, the platform returns users to their workspace, where real-
 
 
 <p align="center">
-⬅️ <a href="Getting-Started">Previous: Getting Started</a> | <a href="Expanding-openvre">Next: Expanding OpenVRE </a> ➡️
+⬅️ <a href="Getting-Started">Previous: Getting Started</a> | <a href="Extending-openvre">Next: Extending OpenVRE </a> ➡️
 </p>
