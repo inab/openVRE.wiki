@@ -84,7 +84,7 @@ They are integrated similarly to tools but focus on visualization outputs rather
 Each visualizer is defined as a standalone service or container that reads the output data and metadata from analytical tools, ensuring reproducibility and interactive accessibility.
 
 
-## 4.5 Related Topics
+## 4.5 Related Topics - Admin Configuration
 
 For further extensions and configuration details on the admin development side, see:
 
