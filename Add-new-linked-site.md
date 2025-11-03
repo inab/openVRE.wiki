@@ -95,7 +95,7 @@ The following entry represents a remote Slurm-based HPC cluster, accessible via 
 ### Adding a new site
 To add your own infrastructure:
 
-1. **Create a JSON file** with your new configuration (e.g. `new_site.json`).
+1. **Update the JSON file** with your new configuration (e.g. `/openVRE-core-dev/mongodb/init_documents/sites.json`).
 
 2. **Adapt** one of the above examples to match your system parameters.
 
@@ -104,12 +104,13 @@ To add your own infrastructure:
    ```bash
    mongo
    use openvre
-   db.sites.insertOne(<path_to_new_site.json>)```
+   db.sites.insertOne(<path_to_sites.json>)
+   ```
    
    or, if using **mongosh** and the file is stored locally:
    
    ```bash
-   mongosh "mongodb://localhost:27017/vre_db" --eval 'db.sites.insertOne($(cat new_site.json))'
+   mongosh "mongodb://localhost:27017/vre_db" --eval 'db.sites.insertOne($(cat sites.json))'
    ```
 4. **Restart the VRE backend**  so it can load the new configuration.
 
@@ -139,6 +140,6 @@ Here’s a ready-to-customize template:
     },
     "outbound_connectivity": true
   },
-  "sigla": "HPC"
+  "sigla": "new_HPC"
 }
 ```
