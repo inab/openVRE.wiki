@@ -39,10 +39,9 @@
  4.5 [Related Topics](Extending-openVRE#related-topics)  
   4.5.1 [Register a New Interactive Tool](Register-new-interactive-tool)  
   4.5.2 [Register a New Tool](Register-new-tool)  
-  4.5.3 [Implement a New Data Interface](Add-your-own-data)  
-  4.5.4 [Register a New Linked Site](Add-new-linked-site)  
-  4.5.5 [Set a New Linked Account](set-linked-account)  
-  4.5.6 [Graphic Configuration](graphic-configuration)
+  4.5.3 [Register a New Linked Site](Add-new-linked-site)  
+  4.5.4 [Set a New Linked Account](set-linked-account)  
+  4.5.5 [Graphic Configuration](graphic-configuration)
 
 **[System Administration](Admin-Guide)**  
  5.1 [User and Permissions Management](Admin-Guide#user-and-permissions-management)  
