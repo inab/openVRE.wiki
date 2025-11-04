@@ -36,7 +36,7 @@ This includes the openVRE core service and all **minimal dependencies** — auth
 
 | Deployment Method | Documentation |
 |--------------------|---------------|
-| **Containerized (Recommended)** | [Install.md](https://github.com/inab/openVRE-core-dev/blob/master/Install.md) |
+| **Containerized (Recommended)** | [Install.md](https://github.com/inab/openVRE-core-dev/blob/dev/Install.md) |
 
 Example quick start:
 ```bash
