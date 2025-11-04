@@ -30,7 +30,6 @@
   - [Related Topics - Admin Configuration](Extending-openVRE#45-related-topics)
     - [Register a New Interactive Tool](Register-new-interactive-tool)
     - [Register a New Tool](Register-new-tool)
-    - [Implement a New Data Interface](Add-your-own-data)
     - [Register a New Linked Site](Add-new-linked-site)
     - [Set a New Linked Account](set-linked-account)
     - [Graphic Configuration](graphic-configuration)
