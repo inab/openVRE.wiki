@@ -8,10 +8,12 @@ The main landing page presents a clean and intuitive user interface that foregro
 <img  width="75%" alt="1" src="https://github.com/user-attachments/assets/020b3ca8-1be3-4a56-9dc2-c85678b29c37" />
 </p>
 
-Users begin their journey by authenticating themselves through the **“Log In”** option located in the upper-right corner of the homepage interface. Upon successful authentication, users access their personal profile session, where a unique token associated with their identity is associated, as well as one for their Vault access. Additionally, the profile includes a **“Linked Accounts”** tab, where users can securely save credentials required for computing resources or access to integrated databases within the platform.
+Users begin their journey by authenticating themselves through the **“Log In”** option located in the upper-right corner of the homepage interface. Upon successful authentication, users access their personal profile session, where a unique token associated with their identity is associated, as well as one for their Vault access. Additionally, the profile includes a **“Linked Accounts”** tab, where users can securel
+
+y save credentials required for computing resources or access to integrated databases within the platform.
 
 <p align="center">
-<img  width="40%"  alt="2" src="https://github.com/user-attachments/assets/06196a6c-d288-4e64-9229-20defb2237ab" />
+<img width="40%" alt="2" src="https://github.com/user-attachments/assets/1c73c944-99af-48e2-bd61-808b1e542d20" />
 <img  width="40%" alt="3" src="https://github.com/user-attachments/assets/29546d08-83d7-43bf-991c-b1687f5e0e13" />
 </p>
 Once logged in, users are redirected to their personalized workspace—a centralized dashboard displaying project-specific data, available tools, and workflows. Navigation menus provide straightforward access to critical sections such as data management and tool execution, which normally can be opened or directly from one of the boxes of the workspace, or otherwise on the left menu.
