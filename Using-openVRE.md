@@ -1,3 +1,79 @@
+> This section guides you through installing, configuring, and running **dockerized openVRE** for the first time.  
+> You can deploy openVRE via the [Production Tutorial](#production-tutorial) or for quick local testing via the [Development Tutorial](#development-tutorial).
+
+## 2.1 Installation & Access
+<a name="installation-access"></a>
+
+openVRE provides a **central manager** and **user interface** for your local compute infrastructure.  
+Several additional components (see the [Core Components](Overview#core-components)) are required to build a fully operational VRE deployment.
+
+### 🐋 Docker-Based Architecture
+
+The [openVRE main branch](https://github.com/inab/openVRE/tree/main) provides the **standard, containerized version of openVRE**, including all essential services required to deploy a fully functional computational infrastructure.
+
+While the underlying architecture remains identical to a manual installation ([legacy branch](https://github.com/inab/openVRE/tree/legacy)), this version packages all components into Docker containers for **ease of deployment, portability, and scalability**.
+
+![docker-architecture](https://github.com/inab/openVRE/raw/master/public/assets/layouts/layout/img/wiki/architecture_docker.png)
+
+---
+
+### 2.1.1 Installation Guide
+<a name="installation-guide"></a>
+
+The installation process involves setting up all required services, including the core web application, authentication, and resource management layers.
+
+| Deployment Type | Repository / Documentation |
+|------------------|-----------------------------|
+| **Docker (Recommended)** | [Install.md – Main Branch](https://github.com/inab/openVRE/tree/main/Install.md) |
+| **Manual (Legacy)** | [Install – Legacy Branch](https://github.com/inab/openVRE/tree/legacy/install) |
+
+---
+
+### 2.1.2 Production Tutorial
+<a name="production-tutorial"></a>
+
+For a **full-scale production deployment** of openVRE, follow these steps:
+
+- Deploy to **on-premises or cloud-based infrastructure** with the necessary security certifications  
+- Configure **Authentication**, **HashiCorp Vault**, and **MongoDB** for the production environment  
+- Use **manual installation** if extensive customization of components or domains is required  
+
+| Deployment Method | Documentation |
+|--------------------|---------------|
+| **Containerized (Production)** | [Install.md](https://github.com/inab/openVRE/tree/main/Install.md) |
+
+---
+
+### 2.1.3 Development Tutorial
+<a name="development-tutorial"></a>
+
+For quick local setup and testing, you can deploy an **out-of-the-box containerized openVRE instance**.  
+This setup includes the openVRE core service and all **minimal dependencies** — authentication, local SGE queue, MongoDB, and other components needed for a self-contained test environment.
+
+| Deployment Method | Documentation |
+|--------------------|---------------|
+| **Containerized (Recommended)** | [Install.md – Dev Branch](https://github.com/inab/openVRE-core-dev/blob/dev/Install.md) |
+
+**Example Quick Start:**
+
+```bash
+# Clone the Dockerized development branch
+git clone https://github.com/inab/openVRE-core-dev.git
+cd openVRE-core-dev
+
+# Build and start containers
+docker compose up -d
+
+# Access the interface
+open http://localhost:8088
+
+
+
+
+
+
+
+
 > This section guides you through the **dockerized openVRE** platform front-end and its components, to enable extensive computational expertise for researchers and end-user s.   
 
 ## 3.1 User Interface Overview
