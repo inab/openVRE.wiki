@@ -313,12 +313,7 @@ For detailed instructions on extending openVRE with external infrastructures and
 Steps to define and register a new computational, storage, or data site in openVRE.  
 See: **[Add New Linked Site](Add-new-linked-site)**
 
-### 3.4.2 Set a New Linked Account
-<a name="set-a-new-linked-account"></a>
-Procedure for securely associating user credentials (tokens, API keys, etc.) to access external resources.  
-See: **[Set a New Linked Account](Set-linked-account)**
-
-### 3.4.3 Adding a New Data Repository
+### 3.4.2 Adding a New Data Repository
 <a name="adding-a-new-data-repository"></a>
 Instructions for integrating new data repositories or catalog interfaces into the platform.  
 See: **[Adding a New Data Repository](Adding-a-new-data-repository)**
@@ -359,5 +354,3 @@ For further extensions and configuration details on the administrative and devel
 - [Register a New Interactive Tool](Register-new-interactive-tool)  
 - [Implement a New Data Interface](Add-your-own-data)  
 - [Register a New Linked Site](Add-new-linked-site)  
-- [Set a New Linked Account](Set-linked-account)  
-- [Graphic Configuration](Graphic-configuration)
