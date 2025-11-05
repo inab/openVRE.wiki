@@ -1,29 +1,64 @@
-# Core Configuration & Setup
-<a name="core-configuration-setup"></a>
+# 3. Developing and Administering OpenVRE
+<a name="developing-and-administering-openvre"></a>
 
-This section describes the **administrative and developer setup** required to configure and maintain a full openVRE deployment — including SGE manual setup, Keycloak authentication, and HashiCorp Vault secret management.
+This section describes the **core configuration, system setup, and administrative tasks** needed to deploy, customize, and maintain openVRE in production or development environments.  
+It is primarily intended for **developers, integrators, and system administrators**.
 
 ---
 
-## 3.1  Admin Configuration
+## 3.1 Core Configuration and Setup
+<a name="core-configuration-and-setup"></a>
 
+The following topics guide you through the **initial configuration and administration** of the VRE environment.  
+They include visual interface customization, manual SGE setup, Keycloak authentication, and HashiCorp Vault integration.
 
-### 5.1.1 sgecore username
+---
 
-Before initializing the SGE configuration to recognize jobs sent from the front-end, retrieve the front-end Docker hostname if uncertain:
+### 3.1.1 Related Topics – Admin Configuration
+<a name="related-topics-admin-configuration"></a>
 
-```bash
-docker inspect front_end | grep -i Hostname
-```
-Change the minimal UID in the SGE master configuration to allow job submission from web apps:
+This area includes all topics relevant for initial admin configuration before and during the installation process — from UI customization to authentication and secure secret handling.
+
+---
+
+### 3.1.2 Graphic Configuration
+<a name="graphic-configuration"></a>
+
+Developers can modify UI layout and branding by editing configuration files in the frontend repository.  
+Typical updates include changing colors, adjusting menu structure, or embedding institutional logos.  
+This allows each deployment to reflect its hosting organization’s identity.
+
+---
+
+### 3.1.3 Admin-Specific Configuration
+<a name="admin-specific-configuration"></a>
+
+These optional configurations are used by **system administrators** for advanced deployments.  
+They include the setup of the Sun Grid Engine (SGE) cluster, Keycloak identity management, and HashiCorp Vault secret storage.
+
+---
+
+### 3.1.4 Apply Manual SGE Configuration
+<a name="apply-manual-sge-configuration"></a>
+
+Manual configuration is required only for **custom SGE cluster setups**, where Docker-based automation is not used.
+
+#### • sgecore username
+<a name="sgecore-username"></a>
+
+Before initializing SGE to recognize jobs sent from the frontend, identify the Docker hostname:
+
 
 ```bash
 docker exec -it sgecore /bin/bash
 qconf -as ${FRONT_END_HOSTNAME}
 qconf -mconf   # change UID from 1000 to 33
 ```
+#### • sgecore usage permissions
+<a name="sgecore-usage-permissions"></a>
 
-### 5.1.2 sgecore Docker usage permissions
+Grant SGE proper permissions to use Docker:
+
 ```bash
 groupmod -g 120 docker    # or adjust to your system's Docker group
 usermod -aG docker application
@@ -32,7 +67,8 @@ chown root:docker /var/run/docker.sock
 chmod 660 /var/run/docker.sock
 ```
 
-## 5.2 Keycloak Configuration
+### 3.1.5.Keycloak Configuration
+<a name="keycloak-configuration"></a>
 Ensure the user and secret in Keycloak match your `.env` file configuration.
 Some systems may require allowing Keycloak access through _iptables_:
 
@@ -46,14 +82,12 @@ http(s)://{$FQDN_HOST}/auth/admin
 ```
 Update the `.env` with the credentials to enable VRE access.
 
-## 5.3 HashiCorp Vault Configuration
+### 3.1.6 HashiCorp Vault Configuration
 
-### 5.3.1 Keycloak Integration for Vault
-This guide explains how to configure a Keycloak client to enable interaction between HashiCorp Vault and Keycloak for authentication and authorization using JWT tokens.
+#### • Keycloak Integration for Vault
+<a name="keycloak-integration-for-vault"></a>
 
-#### Configure Your Keycloak Client
-
-1. **Log in to the Keycloak admin console** through *http://localhost:9099/auth* and navigate to your realm.
+1. **Access the Keycloak admin console** through *http://localhost:9099/auth* and navigate to your realm.
 
 2. **Locate your existing client**, in this case is the *open-vre* one. 
 
@@ -76,19 +110,8 @@ This guide explains how to configure a Keycloak client to enable interaction bet
 
      > Ensure `$FQDN_HOST` is replaced with the correct host name for your deployment (e.g., `vre.disc4all.eu`).
 
-4. **Save the changes** to the client configuration to ensure the URIs are authorized by Keycloak.
-
-#### Create a New Client for Vault
-
-To enable Vault to authenticate and authorize users via Keycloak, create a new dedicated Keycloak client for Vault.
-
-1. **Go to the Clients section** in the Keycloak admin console.
-
-2. **Click on the "Create" button** (on the right side of the clients table) to create a new client.
-
-3. **Set the Client ID** to: *open-vre-vault*, with the same root Url as *open-vre* client. 
-
-4. **Configure the following for the new client**:
+4. **Create a new client** (on the right side of the clients table)_ open-vre-vault_ for Vault with the same URLs as above, with the same root Url as *open-vre* client. 
+5. **Configure the following for the new client**:
 
 - **Root URL**:
   ```
@@ -106,7 +129,7 @@ To enable Vault to authenticate and authorize users via Keycloak, create a new d
 
 > Replace `$FQDN_HOST` with your domain (e.g., `vre.domain.eu`).
 
-5. **Save the new client configuration**.
+6. **Save the changes** to the client configuration to ensure the URIs are authorized by Keycloak.
 
 
 With the above configuration, Vault will be able to interact with Keycloak for OpenID Connect (OIDC) authentication, once it is configured manually on the Vault.
@@ -135,7 +158,7 @@ mv public-key.pem config/
 6. Make sure that the key was saved in the *vault/config/* dir.
 
 
-### 5.3.2 Vault GUI unseal
+#### • Vault GUI unseal
 
 First time Vault is up, it is possible to access and explore the Vault via the UI.
 
@@ -187,7 +210,7 @@ Rest of the configuration could be done manually.
 
 
 
-### 5.3.3 Vault manual unseal
+#### • Vault manual unseal
 
 First time Vault up, access the containers in *interactive* mode, to execute the init and save elsewhere the 'Unseal keys' just generated:
 
@@ -202,7 +225,7 @@ docker exec -ti vault-server vault operator unseal SECRET_KEY1
 docker exec -ti vault-server vault operator unseal SECRET_KEY2
 docker exec -ti vault-server vault operator unseal SECRET_KEY3
 ```
-### 5.3.4 Vault manual setup
+#### • Vault manual setup
 
 Considering an external JWT Authorization Token service as a middle identification layer to access the Vault and its secrets, it has to be properly registered.
 Here are the command to follow to instatiate a JWT Authorization service for Keycloak: 
