@@ -12,23 +12,6 @@ It is primarily intended for **developers, integrators, and system administrator
 The following topics guide you through the **initial configuration and administration** of the VRE environment.  
 They include visual interface customization, manual SGE setup, Keycloak authentication, and HashiCorp Vault integration.
 
----
-
-### 3.1.1 Related Topics – Admin Configuration
-<a name="related-topics-admin-configuration"></a>
-
-This area includes all topics relevant for initial admin configuration before and during the installation process — from UI customization to authentication and secure secret handling.
-
----
-
-### 3.1.2 Graphic Configuration
-<a name="graphic-configuration"></a>
-
-Developers can modify UI layout and branding by editing configuration files in the frontend repository.  
-Typical updates include changing colors, adjusting menu structure, or embedding institutional logos.  
-This allows each deployment to reflect its hosting organization’s identity.
-
----
 
 ### 3.1.3 Admin-Specific Configuration
 <a name="admin-specific-configuration"></a>
@@ -36,7 +19,6 @@ This allows each deployment to reflect its hosting organization’s identity.
 These optional configurations are used by **system administrators** for advanced deployments.  
 They include the setup of the Sun Grid Engine (SGE) cluster, Keycloak identity management, and HashiCorp Vault secret storage.
 
----
 
 ### 3.1.4 Apply Manual SGE Configuration
 <a name="apply-manual-sge-configuration"></a>
