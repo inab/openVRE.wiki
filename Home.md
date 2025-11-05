@@ -70,9 +70,3 @@
 ## Installation
 Refer to the [Installation Guide](Using-VRE#installation-guide) for detailed steps on setting up OpenVRE in your environment.
 
----
-
-<p align="center">
-⬅️ <a href="Home">Previous: Home</a> | <a href="Overview">Next: Overview</a> ➡️
-</p>
-
