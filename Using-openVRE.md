@@ -13,8 +13,8 @@ Users begin their journey by authenticating themselves through the **“Log In�
 y save credentials required for computing resources or access to integrated databases within the platform.
 
 <p align="center">
-<img width="65%" alt="2" src="https://github.com/user-attachments/assets/1c73c944-99af-48e2-bd61-808b1e542d20" />
-<img width="65%" alt="3" src="https://github.com/user-attachments/assets/58d19001-8f5d-4c37-bdae-66b9c8cab83b" />
+<img width="55%" alt="2" src="https://github.com/user-attachments/assets/1c73c944-99af-48e2-bd61-808b1e542d20" />
+<img width="55%" alt="3" src="https://github.com/user-attachments/assets/58d19001-8f5d-4c37-bdae-66b9c8cab83b" />
 </p>
 Once logged in, users are redirected to their personalized workspace—a centralized dashboard displaying project-specific data, available tools, and workflows. Navigation menus provide straightforward access to critical sections such as data management and tool execution, which normally can be opened or directly from one of the boxes of the workspace, or otherwise on the left menu.
 
