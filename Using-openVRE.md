@@ -186,7 +186,7 @@ openVRE supports **built-in visualizers** to explore and interpret analysis outp
 <a name="visualizers"></a>
 
 Visualizers allow for interactive result exploration (e.g., genome browsers, 3D molecule viewers, or image analysis dashboards).  
-They are dynamically registered and can be extended by developers through the [Graphic Configuration](graphic-configuration) module.
+They are dynamically registered and can be extended by developers through the [registration of an interactive tool](Register-a-new-interactive-tool) module.
 
 ### 2.5.2 Common Visualizer Examples
 <a name="common-visualizer-examples"></a>
