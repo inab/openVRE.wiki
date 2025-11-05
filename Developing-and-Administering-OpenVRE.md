@@ -230,6 +230,46 @@ vault secrets enable -path=secret/mysecret kv-v2
 
 
 ```
-<p align="center">
-⬅️ <a href="Extending-openvre">Previous: Extending openVRE</a> | <a href="Additional-resources">Next: Additional Resources </a> ➡️
-</p>
+---
+
+## 3.2 Tools Integration
+<a name="tools-integration"></a>
+
+openVRE integrates modular computational components called **Tools**, enabling reproducible and extensible research workflows.  
+These tools can be brought, configured, and executed directly from the platform by researchers or administrators.
+
+
+### 3.2.1 Tools Overview
+<a name="tools-overview"></a>
+
+**openVRE Tools** are modular computational units within the openVRE analysis platform that enable diverse research workflows.  
+Developed by third-party tool developers, these tools can be parameterized by researchers to suit specific project needs.  
+Once configured, they are executed by the platform’s compute back end.
+
+Each tool runs within a **software container** (e.g., Docker, Singularity), ensuring compatibility, portability, and isolation — making integration seamless and reproducible.
+
+![tool_parts](https://github.com/inab/openVRE/blob/master/public/assets/layouts/layout/img/wiki/tool_parts.png)
+
+### 3.2.2  Types of Tools
+
+There are two main categories of tools in openVRE:
+
+- **Non-Interactive Tools** — Operate in batch mode without user input. Ideal for large-scale or automated analyses.  
+- **Interactive Tools** — Provide a web-based interface for real-time interaction and visualization of results.
+ 
+### 3.2.3   How to Bring Your Own Tool
+
+openVRE supports multiple methods for integrating your own tools:
+
+- [**Bring Your Own Tool**](Bring-your-own-tool) — Manual integration of tools using the openVRE API and configuration templates.  
+- [**Bring Your Own Tool — Dockerized**](Bring-your-own-tool-dockerized) — Container-based approach for portable and reproducible tool deployment.
+
+Each guide provides step-by-step instructions for registration, configuration, and validation within the platform.
+
+## 3.3 Repository Interfaces
+
+openVRE provides pre-built **repository interfaces** that allow integration with popular research data storage and sharing services.  
+These interfaces enable seamless transfer, management, and publication of data from within openVRE.
+
+
+### 3.3.1 
