@@ -56,7 +56,7 @@
   3.4.1 [Register a New Linked Site](Developing-and-Administering-OpenVRE#register-a-new-linked-site)  
   3.4.2 [Adding a new data repository](Developing-and-Administering-OpenVRE#adding-a-new-data-repository)  
  3.5 [Graphic and UI Extensions](Developing-and-Administering-OpenVRE#graphic-and-ui-extensions)  
-  3.5.1 [Graphic-configuration](Developing-and-Administering-OpenVRE#graphic-configuration)  
+  3.5.1 [Graphic configuration](Developing-and-Administering-OpenVRE#graphic-configuration)  
   3.5.2 [Extending Frontend Components](Developing-and-Administering-OpenVRE#extending-frontend-components)
 
 **[Additional Resources](Additional-Resources)**  
