@@ -324,7 +324,12 @@ See: **[Adding a New Data Repository](Adding-a-new-data-repository)**
 
 These extensions enable developers to enhance and customize the openVRE user interface and visual experience.
 
-### 3.5.1 Extending Frontend Components
+### 3.5.1 Graphic configuration
+
+For a full extensive tutorial on the graphic modules of the VRE, refers to [the graphic configuration page](Graphic-configuration)
+
+
+### 3.5.2 Extending Frontend Components
 <a name="extending-frontend-components"></a>
 Guidelines for extending or adapting frontend elements to integrate new components, menus, or UI modules.  
 Examples include adding menu tabs for external resources or customizing account settings views.  
