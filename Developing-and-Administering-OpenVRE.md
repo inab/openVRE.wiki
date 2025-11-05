@@ -308,43 +308,56 @@ In openVRE:
 - These connections are handled securely through **Vault-based secret management** and **Keycloak authentication integration**.
 
 For detailed instructions on extending openVRE with external infrastructures and user authentication, see the following dedicated guides:
+### 3.4.1 Register a New Linked Site
+<a name="register-a-new-linked-site"></a>
+Steps to define and register a new computational, storage, or data site in openVRE.  
+See: **[Add New Linked Site](Add-new-linked-site)**
 
-- **[Register a New Linked Site](Add-new-linked-site)**
-  Steps to define and register a new computational, storage, or data site in openVRE.
+### 3.4.2 Set a New Linked Account
+<a name="set-a-new-linked-account"></a>
+Procedure for securely associating user credentials (tokens, API keys, etc.) to access external resources.  
+See: **[Set a New Linked Account](Set-linked-account)**
 
-- **[Adding a New Data Repository](Adding-a-new-data-repository)**
-  Instructions for integrating new data repositories or catalog interfaces into the platform.
-
-- **[Set a New Linked Account](Integrating-Front‐End-Refences)** 
-  Procedure for securely associating user credentials (tokens, API keys, etc.) to access external resources.
-### 4.3.1 Key Resource Types
-
-- Compute resources (local clusters, cloud VMs, HPC systems)  
-- Storage back ends (S3, Swift, WebDAV)  
-- Visualization servers and dashboards  
+### 3.4.3 Adding a New Data Repository
+<a name="adding-a-new-data-repository"></a>
+Instructions for integrating new data repositories or catalog interfaces into the platform.  
+See: **[Adding a New Data Repository](Adding-a-new-data-repository)**
 
 
-## 3.5 Visualizers
+## 3.5 Graphic and UI Extensions
+<a name="graphic-and-ui-extensions"></a>
+
+These extensions enable developers to enhance and customize the openVRE user interface and visual experience.
+
+### 3.5.1 Extending Frontend Components
+<a name="extending-frontend-components"></a>
+Guidelines for extending or adapting frontend elements to integrate new components, menus, or UI modules.  
+Examples include adding menu tabs for external resources or customizing account settings views.  
+See also: **[Integrating Front-End References](Integrating-Front-End-References)**
+
+### 3.5.2 Adding Custom Visualizers
+<a name="adding-custom-visualizers"></a>
 
 **Visualizers** in openVRE provide graphical interfaces to explore, interpret, and present research results.  
 They are integrated similarly to tools but focus on visualization outputs rather than computation.
 
-### 3.5.1 Common Visualizer Examples
-
+Common examples include:
 - Plotly/Dash or Bokeh apps for interactive plots  
 - JupyterLab-based dashboards for exploratory analysis  
 - Custom web visualizers integrated through the openVRE API  
 
-Each visualizer is defined as a standalone service or container that reads the output data and metadata from analytical tools, ensuring reproducibility and interactive accessibility.
+Each visualizer is defined as a standalone service or container that reads output data and metadata from analytical tools, ensuring reproducibility and interactive accessibility.
 
+---
 
-## 3.6 Related Topics - Admin Configuration
+## 3.6 Related Topics – Admin Configuration
+<a name="related-topics-admin-configuration"></a>
 
-For further extensions and configuration details on the admin development side, see:
+For further extensions and configuration details on the administrative and development side, see:
 
 - [Register a New Tool](Register-new-tool)  
 - [Register a New Interactive Tool](Register-new-interactive-tool)  
 - [Implement a New Data Interface](Add-your-own-data)  
 - [Register a New Linked Site](Add-new-linked-site)  
-- [Set a New Linked Account](set-linked-account)
-- [Graphic Configuration](graphic-configuration)
+- [Set a New Linked Account](Set-linked-account)  
+- [Graphic Configuration](Graphic-configuration)
