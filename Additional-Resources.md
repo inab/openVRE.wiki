@@ -1,11 +1,11 @@
 # Additional Resources
 This section provides helpful references, troubleshooting tips, and legal information for using and citing the platform.
 
-## 6.1 FAQ
+## 4.1 FAQ
 
 Frequently Asked Questions (FAQ) about using the system, common issues, and their solutions.
 
-## 6.2 Troubleshooting
+## 4.2 Troubleshooting
 
 Guidance for diagnosing and resolving common problems.
 1. **Frontend is not being build because of a Mongo dependency**
@@ -41,14 +41,12 @@ sudo timedatectl set-timezone Europe/Madrid
   /front_end/openVRE/config/mongo.conf* corresponding port value.
 
 
-## 6.3 Citation and Acknowledgements
+## 4.3 Citation and Acknowledgements
 
 Information on how to cite the platform, and acknowledgement of contributors or funding sources.
 
 
-## 6.4 License
+## 4.4 License
 
 Details on the licensing of the platform, data, and software components.
-<p align="center">
-⬅️ <a href="Adming-Guide">Previous: Admin Guide</a>
-</p>
+
