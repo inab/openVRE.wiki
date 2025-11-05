@@ -28,7 +28,6 @@
 
 - [Developing and Administering OpenVRE](Developing-and-Administering-OpenVRE)
   - [Core Configuration & Setup](Developing-and-Administering-OpenVRE#31-core-configuration--setup)
-    - [Admin-Specific Configuration](Developing-and-Administering-OpenVRE#admin-specific-configuration)
     - [Apply Manual SGE Configuration](Developing-and-Administering-OpenVRE#apply-manual-sge-configuration)
       - [sgecore username](Developing-and-Administering-OpenVRE#sgecore-username)
       - [sgecore Docker usage permissions](Developing-and-Administering-OpenVRE#sgecore-docker-usage-permissions)
