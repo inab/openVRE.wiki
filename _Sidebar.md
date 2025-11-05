@@ -51,8 +51,9 @@
     - [Register a New Linked Site](Developing-and-Administering-OpenVRE#register-a-new-linked-site)
     - [Set a New Linked Account](Developing-and-Administering-OpenVRE#adding-a-new-data-repository)
   - [Graphic & UI Extensions](Developing-and-Administering-OpenVRE#35-graphic--ui-extensions)
+    - [Graphic configuration](Developing-and-Administering-OpenVRE#graphic-configuration)
     - [Extending Frontend Components](Developing-and-Administering-OpenVRE#extending-frontend-components)
-    - [Adding Custom Visualizers](Developing-and-Administering-OpenVRE#adding-custom-visualizers)
+    
 
 - [Additional Resources](Additional-Resources)
   - [FAQ](Additional-Resources#faq)
