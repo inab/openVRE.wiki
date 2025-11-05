@@ -13,8 +13,7 @@ The [openVRE main branch](https://github.com/inab/openVRE/tree/main) provides th
 
 While the underlying architecture remains identical to a manual installation ([legacy branch](https://github.com/inab/openVRE/tree/legacy)), this version packages all components into Docker containers for **ease of deployment, portability, and scalability**.
 
-<img width="998" height="642" alt="base" src="https://github.com/user-attachments/assets/39a221c1-9155-4192-8415-f0b358546836" />
-
+<img width="921" height="645" alt="vre1" src="https://github.com/user-attachments/assets/99265051-f0fb-411e-9bf6-a5d37b45c74c" />
 
 
 ---
