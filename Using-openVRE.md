@@ -66,85 +66,141 @@ docker compose up -d
 
 # Access the interface
 open http://localhost:8088
+```
+--- 
+
+### Manual Installation - _(Deprecated)_
+
+For environments where containerization is not possible, you can follow the **manual installation guide** provided in the main repository:
+
+📄 [Step-by-step installation instructions](https://github.com/inab/openVRE/tree/legacy/install)  
+📦 [openVRE source code repository](https://github.com/inab/openVRE/tree/legacy)
+
+This guide details how to:
+- Build the PHP-based web service  
+- Configure backend connections (databases, queues, authentication services)  
+- Start and verify the platform components manually. 
 
 
+## 2.2 User Interface Overview
+<a name="user-interface-overview"></a>
 
-
-
-
-
-
-> This section guides you through the **dockerized openVRE** platform front-end and its components, to enable extensive computational expertise for researchers and end-user s.   
-
-## 3.1 User Interface Overview
-
-The main landing page presents a clean and intuitive user interface that foregrounds the core tools available within the platform, visually centered for immediate access. On the left side, an organized navigation menu guides users through different sections that correspond to key phases of the biomedical research lifecycle, promoting a logical and streamlined workflow.
+The main landing page presents a clean, intuitive user interface that foregrounds the core tools available within the platform.  
+An organized navigation menu on the left guides users through different sections that correspond to key phases of the research lifecycle, promoting a logical and streamlined workflow.
 
 <p align="center">
-<img  width="75%" alt="1" src="https://github.com/user-attachments/assets/020b3ca8-1be3-4a56-9dc2-c85678b29c37" />
+<img width="75%" alt="main-ui" src="https://github.com/user-attachments/assets/020b3ca8-1be3-4a56-9dc2-c85678b29c37" />
 </p>
 
-Users begin their journey by authenticating themselves through the **“Log In”** option located in the upper-right corner of the homepage interface. Upon successful authentication, users access their personal profile session, where a unique token associated with their identity is associated, as well as one for their Vault access. Additionally, the profile includes a **“Linked Accounts”** tab, where users can securel
+Users begin by authenticating through the **“Log In”** option located in the upper-right corner.  
+After successful authentication, they access their **personal workspace** and profile session, which includes unique tokens for both identity and Vault-based secure access.
 
-y save credentials required for computing resources or access to integrated databases within the platform.
+Within the profile, the **“Linked Accounts”** tab allows users to securely store credentials required for connecting to external computing resources or data repositories integrated within the platform.
 
 <p align="center">
-<img width="75%" alt="2" src="https://github.com/user-attachments/assets/1c73c944-99af-48e2-bd61-808b1e542d20" />
-<img width="75%" alt="3" src="https://github.com/user-attachments/assets/58d19001-8f5d-4c37-bdae-66b9c8cab83b" />
+<img width="75%" alt="profile" src="https://github.com/user-attachments/assets/1c73c944-99af-48e2-bd61-808b1e542d20" />
+<img width="75%" alt="linked-accounts" src="https://github.com/user-attachments/assets/58d19001-8f5d-4c37-bdae-66b9c8cab83b" />
 </p>
-Once logged in, users are redirected to their personalized workspace—a centralized dashboard displaying project-specific data, available tools, and workflows. Navigation menus provide straightforward access to critical sections such as data management and tool execution, which normally can be opened or directly from one of the boxes of the workspace, or otherwise on the left menu.
 
-## 3.2 Data and Repository Management
+Once logged in, users are redirected to their **personalized dashboard**, which displays project-specific data, available tools, and workflows.  
+Navigation menus provide easy access to key sections such as **Data Management** and **Tool Execution**, either from workspace boxes or directly through the sidebar.
 
-Within the **“Get Data”** section, users can browse datasets from various data providers integrated into the system, view and validate associated metadata, and upload or download data files as needed. Metadata validation ensures that data compatibility and usage constraints align with selected tools, and users are prompted to adjust inconsistencies proactively. It is really important to retrieve or upload the necessary input data before starting the job submission, because for the input selection the data are gonna be filtered out following their metadata and compatible format for the tool, and are not going to be uploaded on the fly. 
+---
 
-Users can import or upload data into their workspace using three available options:
+## 2.3 Data and Repository Management
+<a name="data-and-repository-management"></a>
 
-### 3.2.1 Upload Files
-- Drag and drop multiple files directly into the upload area, or create new text files within the workspace.  
-- Import data from external sources such as **URLs** or repositories (e.g. *EGA*).  
-- Maximum upload size per file: **4 GB** (configurable).  
-- Uploaded files must include **metadata** to ensure traceability and reference within the Analysis Platform.
+The **“Get Data”** section enables users to browse datasets, validate metadata, and upload or download files.  
+Ensuring metadata compatibility is essential—data must be available and correctly formatted before job submission, as tools only process inputs matching their expected metadata and formats.
 
+### 2.3.1 Working with External Data Repositories
+<a name="working-with-external-data-repositories"></a>
 
-### 3.2.2 From Catalogue
-- Browse data catalogs integrated into the platform (e.g. *euroBioImaging*, *Molgenis*).  
-- Access and import datasets directly from **OpenStack Object Storage (Swift)** through the web interface.  
-- The storage hierarchy mirrors the container structure of the Object Storage, offering:  
-  - **Anonymous read-only access**  
-  - **ACL-defined access**  
-  - **Temporary access**  
-- Authentication and token management are handled via **Vault-based secrets** and **application credentials**.  
-- File transfer from Object Storage is performed programmatically using `cURL` commands through the **OpenStack client**.
+Users can connect to and import data from external sources and repositories such as **EGA**, **euroBioImaging**, or **Molgenis**.
 
+Integration with **OpenStack Object Storage (Swift)** provides:
+- **Anonymous read-only**, **ACL-defined**, or **temporary** access  
+- Storage hierarchy mirroring the container structure of the object storage  
+- Secure token management through **Vault-based secrets** and **application credentials**
 
-### 3.2.3 Import Example Dataset
-- Load preconfigured **example datasets** for testing, demonstrations, or training purposes.  
-- Provides quick access to ready-to-use data, allowing users to explore the Analysis Platform without uploading personal files.
+Data transfers are performed programmatically using `cURL` commands or the **OpenStack client** interface.
 
-<p align="center"><img width="75%" alt="5" src="https://github.com/user-attachments/assets/2490d67a-1296-43bd-98ae-698ae73f0667" /></p>
+### 2.3.2 Uploading and Organizing Data
+<a name="uploading-and-organizing-data"></a>
 
+Users can import or upload data through multiple options:
 
-> For further development details, in admin mode, check the [Implement a New Data Interface](Add-your-own-data), [Register a New Linked Site](Add-new-linked-site) and [Set a New Linked Account](set-linked-account) to add and register properly to the platform new computational and data sites. 
-
-
-## 3.3 Running Tools and Workflows
-
-In the **“Run Tool”** section, users select appropriate analysis tools or workflows filtered by keywords or categories, accompanied by brief descriptions of their functions.  The user can select the tool from the main landing page, from the box visual representation system. In the image, the tool selected is the example tool SEQio for retrieval of specific FASTA sequence from a larger file.
-<p align="center"><img width="75%" alt="8" src="https://github.com/user-attachments/assets/12168b4e-aabb-45ee-a62c-978dcbbcfb88" /></p>
-<p align="center"><img width="75%" alt="9" src="https://github.com/user-attachments/assets/41be139b-58d4-436d-aed1-1d682656fdb7" /></p>
-
-Upon selection, users configure tool-specific input parameters, computational settings, and output preferences. Crucially, users can also choose the execution environment—options include local machines, high-performance computing (HPC) clusters, or cloud platforms. The availability of tools within a given environment is dynamically enabled based on resource availability and authorization. 
-
-<p align="center"><img width="75%" alt="10" src="https://github.com/user-attachments/assets/47746e2c-7618-4093-bbbe-5b5749faa50e" /></p>
-
-After job submission, the platform returns users to their workspace, where real-time status updates and execution summaries provide ongoing monitoring and result access. These are going to be saved consistently on the User workspace, but if the analysis has been carried out in anonymous user mode, then the results are not persistent and should be consulted in that very session.
-
-<p align="center"><img width="75%" alt="15" src="https://github.com/user-attachments/assets/cab30520-a3b2-43cb-9883-d15611592708" /></p>
-
-> For further development details, in admin mode, check the [Bring your own tool](Bring-your-own-tool-dockerized) session, on how to conifgure and set up tools for the openVRE, and [register a new tool](Register-new-tool) and/or [register an interactive one](Register-new-interactive-tool), on how to register the tools properly to the platform.
-
+- **Drag and drop** multiple files or create new text files within the workspace  
+- **Import from URLs** or external repositories  
+- **Maximum upload size per file:** 4 GB (configurable)  
+- **Metadata** is required to ensure data traceability and compatibility  
 
 <p align="center">
-⬅️ <a href="Getting-Started">Previous: Getting Started</a> | <a href="Extending-openvre">Next: Extending OpenVRE </a> ➡️
+<img width="75%" alt="upload" src="https://github.com/user-attachments/assets/2490d67a-1296-43bd-98ae-698ae73f0667" />
+</p>
+
+Example datasets are also available for training and demonstration purposes, allowing users to test workflows without uploading personal data.
+
+> **For developers:** See [Implement a New Data Interface](Add-your-own-data), [Register a New Linked Site](Add-new-linked-site), and [Set a New Linked Account](set-linked-account) for extending data integration capabilities.
+
+---
+
+## 2.4 Running Tools and Workflows
+<a name="running-tools-and-workflows"></a>
+
+In the **“Run Tool”** section, users can select analysis tools or workflows, view descriptions, and configure execution parameters.
+
+<p align="center">
+<img width="75%" alt="select-tool" src="https://github.com/user-attachments/assets/12168b4e-aabb-45ee-a62c-978dcbbcfb88" />
+<img width="75%" alt="tool-config" src="https://github.com/user-attachments/assets/41be139b-58d4-436d-aed1-1d682656fdb7" />
+</p>
+
+Available tools can run across different execution environments, including **local servers**, **HPC clusters**, or **cloud platforms**, based on resource availability and user authorization.
+
+### 2.4.1 Monitoring Executions
+<a name="monitoring-executions"></a>
+
+After job submission, openVRE provides real-time monitoring of the analysis.  
+Users can view **status updates**, **queue information**, and **resource usage** directly from the workspace dashboard.
+
+<p align="center">
+<img width="75%" alt="monitor" src="https://github.com/user-attachments/assets/47746e2c-7618-4093-bbbe-5b5749faa50e" />
+</p>
+
+### 2.4.2 Viewing Results and Outputs
+<a name="viewing-results-and-outputs"></a>
+
+Upon completion, results are stored in the user’s workspace for persistent access.  
+If the job was run in **anonymous mode**, results are **not persistent** and should be downloaded during the active session.
+
+<p align="center">
+<img width="75%" alt="results" src="https://github.com/user-attachments/assets/cab30520-a3b2-43cb-9883-d15611592708" />
+</p>
+
+> **For developers:** To integrate new tools, refer to [Bring Your Own Tool](Bring-your-own-tool-dockerized), [Register a New Tool](Register-new-tool), and [Register an Interactive Tool](Register-new-interactive-tool).
+
+---
+
+## 2.5 Visualization and Results
+<a name="visualization-and-results"></a>
+
+openVRE supports **built-in visualizers** to explore and interpret analysis outputs directly within the interface.
+
+### 2.5.1 Visualizers
+<a name="visualizers"></a>
+
+Visualizers allow for interactive result exploration (e.g., genome browsers, 3D molecule viewers, or image analysis dashboards).  
+They are dynamically registered and can be extended by developers through the [Graphic Configuration](graphic-configuration) module.
+
+### 2.5.2 Common Visualizer Examples
+<a name="common-visualizer-examples"></a>
+
+- **BioJS components** for sequence and protein structure visualization  
+- **Plotly.js** dashboards for data analytics  
+- **3Dmol.js** for molecular structure exploration  
+
+---
+
+<p align="center">
+⬅️ <a href="Using-VRE#installation-access">Previous: Installation & Access</a> | <a href="Extending-openVRE">Next: Extending openVRE</a> ➡️
 </p>
