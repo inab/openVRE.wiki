@@ -266,10 +266,40 @@ openVRE supports multiple methods for integrating your own tools:
 
 Each guide provides step-by-step instructions for registration, configuration, and validation within the platform.
 
-## 3.3 Repository Interfaces
+## 3.3 Repository and Resources 
+<a name="repositories-and-resources"></a>
 
-openVRE provides pre-built **repository interfaces** that allow integration with popular research data storage and sharing services.  
+openVRE supports modular integration of **external repositories and resources**, enabling smooth data exchange and access to computation or visualization back ends.
+
+### 3.3.1  Repository Interfaces
+<a name="repository-interfaces"></a>
+
+openVRE provides pre-built **repository interfaces** that allow integration with popular research data storage and sharing services.
 These interfaces enable seamless transfer, management, and publication of data from within openVRE.
 
+### 3.3.2 Supported Repository Interfaces
+<a name="supported-repository-interfaces"></a>
 
-### 3.3.1 
+- **OpenStack Swift Object Storage** — Scalable, distributed storage service used for archiving large research datasets.
+ - **WebDAV-based Integrations:** 
+      - **Nextcloud** — Open-source file sharing and collaboration platform supporting WebDAV for secure access and synchronization.
+ - **HTTP API-based Integrations:** 
+      - **XNAT (eXtensible Neuroimaging Archive Toolkit)** — Biomedical and neuroimaging data management platform. 
+      - **ArrayExpress** — EMBL-EBI repository for gene expression and functional genomics datasets. 
+      - **BigNASim** — Repository for nucleic acid simulations and bioinformatics data involving DNA/RNA structures. 
+- **European Genome-Phenome Archive (EGA)** — Secure repository for sensitive genomic and phenotypic data, supporting controlled-access research. 
+- **B2SHARE** — EUDAT open data repository for storing, publishing, and sharing research data with metadata compliance. 
+- **Rclone** *(in progress)* — Command-line tool supporting 40+ cloud storage backends, ideal for syncing and secure data transfers.
+
+### 3.3.3 Puggable Resources
+<a name="puggable-resources"></a>
+
+openVRE supports puggable resources, which are modular connectors for extending access to external computational, data, or visualization services.
+Administrators can configure new back ends or link remote HPC/cloud systems, enabling hybrid or distributed computing environments.
+
+3.4 Sites and Linked Accounts
+
+<a name="sites-and-linked-accounts"></a>
+
+**Sites** represent external infrastructures (e.g., HPC, cloud, data repositories) that can be connected to openVRE.
+**Linked Accounts** store user credentials securely, allowing authenticated access to these external systems.
