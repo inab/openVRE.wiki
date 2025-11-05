@@ -261,6 +261,9 @@ openVRE supports multiple methods for integrating your own tools:
 
 - [**Bring Your Own Tool**](Bring-your-own-tool) — Manual integration of tools using the openVRE API and configuration templates.  
 - [**Bring Your Own Tool — Dockerized**](Bring-your-own-tool-dockerized) — Container-based approach for portable and reproducible tool deployment.
+- [**Register a New Tool**](Register-new-tool)  
+- [**Register a New Interactive Tool**](Register-new-interactive-tool)
+
 
 Each guide provides step-by-step instructions for registration, configuration, and validation within the platform.
 
@@ -298,8 +301,20 @@ Administrators can configure new back ends or link remote HPC/cloud systems, ena
 3.4 Sites and Linked Accounts
 
 <a name="sites-and-linked-accounts"></a>
+In openVRE:
 
-**Sites** represent external infrastructures (e.g., HPC, cloud, data repositories) that can be connected to openVRE.
-**Linked Accounts** store user credentials securely, allowing authenticated access to these external systems.
-For complete instructions on configuring and extending **Sites** and **Linked Accounts**, refer to the dedicated pages:
+- **Sites** represent **external infrastructures** — such as HPC clusters, cloud services, or data repositories — that can be registered and managed by admins.  
+- **Linked Accounts** securely store **user-specific credentials** and authentication tokens, enabling access to those connected sites.  
+- These connections are handled securely through **Vault-based secret management** and **Keycloak authentication integration**.
+
+For detailed instructions on extending openVRE with external infrastructures and user authentication, see the following dedicated guides:
+
+- **[Register a New Linked Site](Add-new-linked-site)** —  
+  Steps to define and register a new computational, storage, or data site in openVRE.
+
+- **[Adding a New Data Repository](Adding-a-new-data-repository)** —  
+  Instructions for integrating new data repositories or catalog interfaces into the platform.
+
+- **[Set a New Linked Account](Set-linked-account)** —  
+  Procedure for securely associating user credentials (tokens, API keys, etc.) to access external resources.
 
