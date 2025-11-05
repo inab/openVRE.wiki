@@ -27,7 +27,6 @@ The installation process involves setting up all required services, including th
 | **Docker (Recommended)** | [Install.md – Main Branch](https://github.com/inab/openVRE/tree/main/Install.md) |
 | **Manual (Legacy)** | [Install – Legacy Branch](https://github.com/inab/openVRE/tree/legacy/install) |
 
----
 
 ### 2.1.2 Production Tutorial
 <a name="production-tutorial"></a>
@@ -41,8 +40,6 @@ For a **full-scale production deployment** of openVRE, follow these steps:
 | Deployment Method | Documentation |
 |--------------------|---------------|
 | **Containerized (Production)** | [Install.md](https://github.com/inab/openVRE/tree/main/Install.md) |
-
----
 
 ### 2.1.3 Development Tutorial
 <a name="development-tutorial"></a>
@@ -67,7 +64,7 @@ docker compose up -d
 # Access the interface
 open http://localhost:8088
 ```
---- 
+
 
 ### Manual Installation - _(Deprecated)_
 
@@ -105,7 +102,6 @@ Within the profile, the **“Linked Accounts”** tab allows users to securely s
 Once logged in, users are redirected to their **personalized dashboard**, which displays project-specific data, available tools, and workflows.  
 Navigation menus provide easy access to key sections such as **Data Management** and **Tool Execution**, either from workspace boxes or directly through the sidebar.
 
----
 
 ## 2.3 Data and Repository Management
 <a name="data-and-repository-management"></a>
@@ -143,7 +139,7 @@ Example datasets are also available for training and demonstration purposes, all
 
 > **For developers:** See [Implement a New Data Interface](Add-your-own-data), [Register a New Linked Site](Add-new-linked-site), and [Set a New Linked Account](set-linked-account) for extending data integration capabilities.
 
----
+
 
 ## 2.4 Running Tools and Workflows
 <a name="running-tools-and-workflows"></a>
@@ -179,7 +175,6 @@ If the job was run in **anonymous mode**, results are **not persistent** and sho
 
 > **For developers:** To integrate new tools, refer to [Bring Your Own Tool](Bring-your-own-tool-dockerized), [Register a New Tool](Register-new-tool), and [Register an Interactive Tool](Register-new-interactive-tool).
 
----
 
 ## 2.5 Visualization and Results
 <a name="visualization-and-results"></a>
@@ -199,7 +194,6 @@ They are dynamically registered and can be extended by developers through the [G
 - **Plotly.js** dashboards for data analytics  
 - **3Dmol.js** for molecular structure exploration  
 
----
 
 <p align="center">
 ⬅️ <a href="Using-VRE#installation-access">Previous: Installation & Access</a> | <a href="Extending-openVRE">Next: Extending openVRE</a> ➡️
