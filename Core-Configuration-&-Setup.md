@@ -1,10 +1,12 @@
-# Admin-Specific Configuration
+# Core Configuration & Setup
+<a name="core-configuration-setup"></a>
 
-This section covers additional **optional** configurations for system administrators, including SGE manual setup, Keycloak integration, and HashiCorp Vault setup. These steps are **not required** for a standard deployment but are useful for fine-tuning authentication, permissions, and secure secret management.
+This section describes the **administrative and developer setup** required to configure and maintain a full openVRE deployment — including SGE manual setup, Keycloak authentication, and HashiCorp Vault secret management.
 
 ---
 
-## 5.1  Apply Manual SGE Configuration
+## 3.1  Admin Configuration
+
 
 ### 5.1.1 sgecore username
 
