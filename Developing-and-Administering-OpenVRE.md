@@ -317,4 +317,34 @@ For detailed instructions on extending openVRE with external infrastructures and
 
 - **[Set a New Linked Account](Integrating-Front‐End-Refences)** 
   Procedure for securely associating user credentials (tokens, API keys, etc.) to access external resources.
+### 4.3.1 Key Resource Types
 
+- Compute resources (local clusters, cloud VMs, HPC systems)  
+- Storage back ends (S3, Swift, WebDAV)  
+- Visualization servers and dashboards  
+
+
+## 3.5 Visualizers
+
+**Visualizers** in openVRE provide graphical interfaces to explore, interpret, and present research results.  
+They are integrated similarly to tools but focus on visualization outputs rather than computation.
+
+### 3.5.1 Common Visualizer Examples
+
+- Plotly/Dash or Bokeh apps for interactive plots  
+- JupyterLab-based dashboards for exploratory analysis  
+- Custom web visualizers integrated through the openVRE API  
+
+Each visualizer is defined as a standalone service or container that reads the output data and metadata from analytical tools, ensuring reproducibility and interactive accessibility.
+
+
+## 3.6 Related Topics - Admin Configuration
+
+For further extensions and configuration details on the admin development side, see:
+
+- [Register a New Tool](Register-new-tool)  
+- [Register a New Interactive Tool](Register-new-interactive-tool)  
+- [Implement a New Data Interface](Add-your-own-data)  
+- [Register a New Linked Site](Add-new-linked-site)  
+- [Set a New Linked Account](set-linked-account)
+- [Graphic Configuration](graphic-configuration)
