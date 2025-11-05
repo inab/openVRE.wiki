@@ -298,7 +298,7 @@ These interfaces enable seamless transfer, management, and publication of data f
 openVRE supports puggable resources, which are modular connectors for extending access to external computational, data, or visualization services.
 Administrators can configure new back ends or link remote HPC/cloud systems, enabling hybrid or distributed computing environments.
 
-3.4 Sites and Linked Accounts
+## 3.4 Sites and Linked Accounts
 
 <a name="sites-and-linked-accounts"></a>
 In openVRE:
@@ -309,12 +309,12 @@ In openVRE:
 
 For detailed instructions on extending openVRE with external infrastructures and user authentication, see the following dedicated guides:
 
-- **[Register a New Linked Site](Add-new-linked-site)** —  
+- **[Register a New Linked Site](Add-new-linked-site)**
   Steps to define and register a new computational, storage, or data site in openVRE.
 
-- **[Adding a New Data Repository](Adding-a-new-data-repository)** —  
+- **[Adding a New Data Repository](Adding-a-new-data-repository)**
   Instructions for integrating new data repositories or catalog interfaces into the platform.
 
-- **[Set a New Linked Account](Set-linked-account)** —  
+- **[Set a New Linked Account](Integrating-Front‐End-Refences)** 
   Procedure for securely associating user credentials (tokens, API keys, etc.) to access external resources.
 
