@@ -33,12 +33,12 @@
 
 **[Developing and Administering OpenVRE](Developing-and-Administering-OpenVRE)**  
  3.1 [Core Configuration and Setup](Developing-and-Administering-OpenVRE#core-configuration-and-setup)  
-  3.1.3 [Admin-Specific Configuration](Developing-and-Administering-OpenVRE#admin-specific-configuration)  
-  3.1.4 [Apply Manual SGE Configuration](Developing-and-Administering-OpenVRE#apply-manual-sge-configuration)  
+  3.1.2 [Admin-Specific Configuration](Developing-and-Administering-OpenVRE#admin-specific-configuration)  
+  3.1.3 [Apply Manual SGE Configuration](Developing-and-Administering-OpenVRE#apply-manual-sge-configuration)  
    • [sgecore username](Developing-and-Administering-OpenVRE#sgecore-username)  
    • [sgecore Docker usage permissions](Developing-and-Administering-OpenVRE#sgecore-docker-usage-permissions)  
-  3.1.5 [Keycloak Configuration](Developing-and-Administering-OpenVRE#keycloak-configuration)  
-  3.1.6 [HashiCorp Vault Configuration](Developing-and-Administering-OpenVRE#hashicorp-vault-configuration)  
+  3.1.4 [Keycloak Configuration](Developing-and-Administering-OpenVRE#keycloak-configuration)  
+  3.1.5 [HashiCorp Vault Configuration](Developing-and-Administering-OpenVRE#hashicorp-vault-configuration)  
    • [Keycloak Integration for Vault](Developing-and-Administering-OpenVRE#keycloak-integration-for-vault)  
    • [Vault GUI Unseal](Developing-and-Administering-OpenVRE#vault-gui-unseal)  
    • [Vault Manual Unseal](Developing-and-Administering-OpenVRE#vault-manual-unseal)  
