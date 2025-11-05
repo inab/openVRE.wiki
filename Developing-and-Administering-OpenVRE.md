@@ -4,7 +4,6 @@
 This section describes the **core configuration, system setup, and administrative tasks** needed to deploy, customize, and maintain openVRE in production or development environments.  
 It is primarily intended for **developers, integrators, and system administrators**.
 
----
 
 ## 3.1 Core Configuration and Setup
 <a name="core-configuration-and-setup"></a>
