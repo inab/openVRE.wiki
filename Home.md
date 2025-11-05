@@ -33,8 +33,6 @@
 
 **[Developing and Administering OpenVRE](Developing-and-Administering-OpenVRE)**  
  3.1 [Core Configuration and Setup](Developing-and-Administering-OpenVRE#core-configuration-and-setup)  
-  3.1.1 [Related Topics – Admin Configuration](Developing-and-Administering-OpenVRE#related-topics-admin-configuration)  
-  3.1.2 [Graphic Configuration](Developing-and-Administering-OpenVRE#graphic-configuration)  
   3.1.3 [Admin-Specific Configuration](Developing-and-Administering-OpenVRE#admin-specific-configuration)  
   3.1.4 [Apply Manual SGE Configuration](Developing-and-Administering-OpenVRE#apply-manual-sge-configuration)  
    • [sgecore username](Developing-and-Administering-OpenVRE#sgecore-username)  
