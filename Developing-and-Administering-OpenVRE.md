@@ -330,18 +330,6 @@ Guidelines for extending or adapting frontend elements to integrate new componen
 Examples include adding menu tabs for external resources or customizing account settings views.  
 See also: **[Integrating Front-End References](Integrating-Front-End-References)**
 
-### 3.5.2 Adding Custom Visualizers
-<a name="adding-custom-visualizers"></a>
-
-**Visualizers** in openVRE provide graphical interfaces to explore, interpret, and present research results.  
-They are integrated similarly to tools but focus on visualization outputs rather than computation.
-
-Common examples include:
-- Plotly/Dash or Bokeh apps for interactive plots  
-- JupyterLab-based dashboards for exploratory analysis  
-- Custom web visualizers integrated through the openVRE API  
-
-Each visualizer is defined as a standalone service or container that reads output data and metadata from analytical tools, ensuring reproducibility and interactive accessibility.
 
 ---
 
