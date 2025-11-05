@@ -12,15 +12,7 @@ It is primarily intended for **developers, integrators, and system administrator
 The following topics guide you through the **initial configuration and administration** of the VRE environment.  
 They include visual interface customization, manual SGE setup, Keycloak authentication, and HashiCorp Vault integration.
 
-
-### 3.1.3 Admin-Specific Configuration
-<a name="admin-specific-configuration"></a>
-
-These optional configurations are used by **system administrators** for advanced deployments.  
-They include the setup of the Sun Grid Engine (SGE) cluster, Keycloak identity management, and HashiCorp Vault secret storage.
-
-
-### 3.1.4 Apply Manual SGE Configuration
+### 3.1.1 Apply Manual SGE Configuration
 <a name="apply-manual-sge-configuration"></a>
 
 Manual configuration is required only for **custom SGE cluster setups**, where Docker-based automation is not used.
@@ -49,7 +41,7 @@ chown root:docker /var/run/docker.sock
 chmod 660 /var/run/docker.sock
 ```
 
-### 3.1.5.Keycloak Configuration
+### 3.1.2 Keycloak Configuration
 <a name="keycloak-configuration"></a>
 Ensure the user and secret in Keycloak match your `.env` file configuration.
 Some systems may require allowing Keycloak access through _iptables_:
@@ -64,7 +56,7 @@ http(s)://{$FQDN_HOST}/auth/admin
 ```
 Update the `.env` with the credentials to enable VRE access.
 
-### 3.1.6 HashiCorp Vault Configuration
+### 3.1.3 HashiCorp Vault Configuration
 
 #### • Keycloak Integration for Vault
 <a name="keycloak-integration-for-vault"></a>
