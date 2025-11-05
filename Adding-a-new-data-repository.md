@@ -4,7 +4,7 @@ Each site describes an external data repository that can host data (big data vol
 
 A *data repository site* defines:
 - the **data repository metadata** (name, ID, type, etc.)
-- the **connection configuration adn details**, which describes the configuration needed from the VRE to interact with that resource (e.g. password, Application Credentials)
+- the **connection details**, which describes the configuration needed from the VRE to interact with that resource (e.g. password, Application Credentials)
 
 Each entry is stored as a JSON object in the MongoDB collection.
 
