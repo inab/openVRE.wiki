@@ -113,8 +113,6 @@ Accessing the Admin Keycloak Interface through these steps :
 ```
 curl http://$FDQN_HOST/auth/realms/open-vre/protocol/openid-connect/certs
 ```
-;
-
 2. Copy the results so to copy the *n* and the *e* values from the response array;
 
 3. Redirect in the *vault/* dir;
@@ -303,3 +301,5 @@ Administrators can configure new back ends or link remote HPC/cloud systems, ena
 
 **Sites** represent external infrastructures (e.g., HPC, cloud, data repositories) that can be connected to openVRE.
 **Linked Accounts** store user credentials securely, allowing authenticated access to these external systems.
+For complete instructions on configuring and extending **Sites** and **Linked Accounts**, refer to the dedicated pages:
+
