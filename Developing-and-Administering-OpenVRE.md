@@ -42,18 +42,25 @@ chmod 660 /var/run/docker.sock
 
 ### 3.1.2 Keycloak Configuration
 <a name="keycloak-configuration"></a>
-Ensure the user and secret in Keycloak match your `.env` file configuration.
+A [sample realm configuration](https://github.com/inab/openVRE/blob/main/keycloak/realms/realm-sample.json) is imported by default. You can customise this realm through the Keycloak UI or create a new one from scratch.
+
+#### Customise default realm
+1. Go to `Clients`, select `open-vre` and change the `Root URL`, `Home URL` and `Valid redirect URIs` with your instance values.
+2. On this same client, go to `Credentials` tab, click on `Regenerate` inside the `Client Secret` section, copy your new `Client Secret` and paste it on the `KEYCLOAK_SECRET` of your `.env` file.
+
+#### New realm from scratch
+1. Create a new realm with the project name.
+2. Create a new client scope: set `Type` to `Default`, `Protocol` to `OpenID Connect` and check on `Include in token scope`.
+3. Create a new client with the id `open-vre`: set `Client type` to `OpenID Connect`, check on `Client authentication`, `Standard flow` and `Direct access grants`, define your URLs (e.g. https://myopenvre.com/) and `Valid redirect URIs` (e.g. https://myopenvre.com/*).
+4. Go to `Realm settings` -> `Login` and check on `User registration`
+5. Go to `Clients`, select `open-vre`, go to `Credentials` tab, copy your `Client Secret` and paste it on the `KEYCLOAK_SECRET` of your `.env` file.
+
+#### Troubleshooting
 Some systems may require allowing Keycloak access through _iptables_:
 
 ```bash
 sudo iptables -I INPUT -s {keycloak internal IP} -p tcp --dport 8080 -j ACCEPT
 ```
-
-Retrieve Client ID and Secret from the Keycloak admin console at:
-```bash
-http(s)://{$FQDN_HOST}/auth/admin
-```
-Update the `.env` with the credentials to enable VRE access.
 
 ### 3.1.3 HashiCorp Vault Configuration
 
