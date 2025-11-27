@@ -195,3 +195,6 @@ They are dynamically registered and can be extended by developers through the [r
 - **Plotly.js** dashboards for data analytics  
 - **3Dmol.js** for molecular structure exploration  
 
+<p align="center">
+⬅️ <a href="Using-openvre">Previous: Using-openvre</a> | <a href="Developing-and-Administering-Openvre">Next: eveloping and Administering OpenVRE </a> ➡️
+</p>
