@@ -64,7 +64,7 @@ sudo iptables -I INPUT -s {keycloak internal IP} -p tcp --dport 8080 -j ACCEPT
 
 ### 3.1.3 HashiCorp Vault Configuration
 
-`**The following configuration details apply to the _production_ deployment of openVRE:**`
+**The following configuration details apply to the _production_ deployment of openVRE:**
 
 Once your Keycloak realm and client are defined, you can start Vault following the steps here: [Vault Init](https://github.com/inab/openVRE/blob/main/vault/vault-init.md). 
 
