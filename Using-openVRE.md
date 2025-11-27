@@ -23,13 +23,7 @@ While the underlying architecture remains identical to a manual installation ([l
 
 The installation process involves setting up all required services, including the core web application, authentication, and resource management layers.
 
-| Deployment Type | Repository / Documentation |
-|------------------|-----------------------------|
-| **Docker (Recommended)** | [Install.md – Main Branch](https://github.com/inab/openVRE/tree/main/Install.md) |
-| **Manual (Legacy)** | [Install – Legacy Branch](https://github.com/inab/openVRE/tree/legacy/install) |
-
-
-### 2.1.2 Production Tutorial
+### Production Tutorial
 <a name="production-tutorial"></a>
 
 For a **full-scale production deployment** of openVRE, follow these steps:
@@ -42,7 +36,7 @@ For a **full-scale production deployment** of openVRE, follow these steps:
 |--------------------|---------------|
 | **Containerized (Production)** | [Install.md](https://github.com/inab/openVRE/tree/main/Install.md) |
 
-### 2.1.3 Development Tutorial
+### Development Tutorial
 <a name="development-tutorial"></a>
 
 For quick local setup and testing, you can deploy an **out-of-the-box containerized openVRE instance**.  
@@ -65,7 +59,6 @@ docker compose up -d
 # Access the interface
 open http://localhost:8088
 ```
-
 
 ### Manual Installation - _(Deprecated)_
 
