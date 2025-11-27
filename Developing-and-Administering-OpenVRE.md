@@ -88,7 +88,6 @@ Once configured, they are executed by the platform’s compute back end.
 
 Each tool runs within a **software container** (e.g., Docker, Singularity), ensuring compatibility, portability, and isolation — making integration seamless and reproducible.
 
-![tool_parts](https://github.com/inab/openVRE/blob/master/public/assets/layouts/layout/img/wiki/tool_parts.png)
 
 ### 3.2.2  Types of Tools
 
