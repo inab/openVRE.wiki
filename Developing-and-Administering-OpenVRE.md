@@ -190,5 +190,5 @@ For further extensions and configuration details on the administrative and devel
 - [Implement a New Data Interface](Add-your-own-data)  
 - [Register a New Linked Site](Add-new-linked-site)  
 <p align="center">
-⬅️ <a href="">Previous: </a> | <a href="Additional-Resources">Next: Additional Resources </a> ➡️
+⬅️ <a href="Using-Openvre">Previous: Using OpenVRE </a> | <a href="Additional-Resources">Next: Additional Resources </a> ➡️
 </p>
