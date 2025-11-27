@@ -189,3 +189,6 @@ For further extensions and configuration details on the administrative and devel
 - [Register a New Interactive Tool](Register-new-interactive-tool)  
 - [Implement a New Data Interface](Add-your-own-data)  
 - [Register a New Linked Site](Add-new-linked-site)  
+<p align="center">
+⬅️ <a href="">Previous: </a> | <a href="Additional-Resources">Next: Additional Resources </a> ➡️
+</p>
