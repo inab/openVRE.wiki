@@ -63,12 +63,21 @@ sudo iptables -I INPUT -s {keycloak internal IP} -p tcp --dport 8080 -j ACCEPT
 ```
 
 ### 3.1.3 HashiCorp Vault Configuration
-Once your Keycloak realm and client are defined, you can start Vault following the steps on https://github.com/inab/openVRE/blob/main/vault/vault-init.md. Vault will be launched following this configuration:
+
+`**The following configuration details apply to the _production_ deployment of openVRE:**`
+
+Once your Keycloak realm and client are defined, you can start Vault following the steps here: [Vault Init](https://github.com/inab/openVRE/blob/main/vault/vault-init.md). 
+
+Vault will be launched following this configuration:
 - **Sealed on every restart**: It must be unsealed to enable access to secrets. Unseal keys should be securely stored.
 - **JWT authentication and verification through OIDC Discovery**: Vault allows authentication via a JWT. This JWT is verified against public keys from the issuer, which are fetched from the OIDC Discovery endpoint (i.e. your Keycloak instance). Other validation criteria (e.g. `iss`, `aud`, etc.) are also applied. For more details, read the [official Vault documentation](https://developer.hashicorp.com/vault/docs/v1.20.x/auth/jwt#jwt-authentication).
 - **RBAC with policies**: [The default template policy](https://github.com/inab/openVRE/blob/main/vault/config/jwt-user-policies-template.hcl) limits the access to user's secrets based on user's `sub` attribute of the JWT.
 - **No secrets versioning**: KV secrets engine version 1 is used, meaning only most recently written value is stored. To use versioning use KV version 2. For more details, read the [official Vault documentation](https://developer.hashicorp.com/vault/docs/secrets/kv).
 - **End-to-end TLS**: The path of the certificates needs to be defined in the `.env` file.
+
+
+**Development environment note:**  
+The development setup already includes all necessary default settings for Vault. No additional configuration is required in development, and TLS/unseal workflows are simplified for convenience.
 
 ---
 
