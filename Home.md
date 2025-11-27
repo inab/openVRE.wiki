@@ -17,9 +17,7 @@
 
 **[Using openVRE](Using-openVRE)**  
  2.1 [Installation & Access](Using-openVRE#installation-access)  
-  2.1.1 [Installation Guide](Using-openVRE#installation-guide)  
-  2.1.2 [Production Tutorial](Using-openVRE#production-tutorial)  
-  2.1.3 [Development Tutorial](Using-openVRE#development-tutorial)  
+  2.1.1 [Installation Guide](Using-openVRE#installation-guide)    
  2.2 [User Interface Overview](Using-openVRE#user-interface-overview)  
  2.3 [Data and Repository Management](Using-openVRE#data-and-repository-management)  
   2.3.1 [Working with External Data Repositories](Using-openVRE#working-with-external-data-repositories)  
