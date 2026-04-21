@@ -5,7 +5,7 @@
 **openVRE (open Virtual Research Environment)** is an open-source platform designed to facilitate the creation, management, and customization of **Virtual Research Environments (VREs)**.  
 It provides the frameworks, tools, and compute infrastructure needed to rapidly build **cloud-based, collaborative research environments**.
 
-![homepage](https://github.com/inab/openVRE/blob/master/public/assets/layouts/layout/img/wiki/mugvre_screenshot.png)
+![homepage](https://github.com/inab/openVRE/blob/main/public/assets/layouts/layout/img/wiki/mugvre_screenshot.png)
 
 
 
@@ -41,7 +41,7 @@ It provides the frameworks, tools, and compute infrastructure needed to rapidly 
 
 The [main repository](https://github.com/inab/openVRE) contains the core source code of openVRE — including a customizable web front-end and the backend code responsible for managing data, metadata, analysis tools, and computational resources.
 
-![arch_1](https://github.com/inab/openVRE/raw/master/public/assets/layouts/layout/img/wiki/arch_openVRE_2.png)
+![arch_1](https://github.com/inab/openVRE/raw/main/public/assets/layouts/layout/img/wiki/arch_openVRE_2.png)
 
 openVRE’s architecture integrates several services that work together to provide a unified computational environment.  
 When users initiate an analysis or visualization via the web interface, their requests are processed through supported scheduling systems that dispatch jobs to local or remote compute backends.
@@ -71,7 +71,7 @@ Each tool has a dedicated queue, with multiple replicas (VMs) managed by **Onefl
 openVRE can also submit remote jobs via message brokers. Integration with **RabbitMQ** is in progress, while **PMES (Programming Model Enactment Service)** is currently supported.  
 PMES handles remote job execution through the **Open Cloud Computing Interface (OCCI)**, managing VM creation, contextualization, execution, and termination independently of the underlying cloud middleware (OpenNebula, OpenStack, etc.).
 
-![arch_2](https://github.com/inab/openVRE/raw/master/public/assets/layouts/layout/img/wiki/launchers.png)
+![arch_2](https://github.com/inab/openVRE/raw/main/public/assets/layouts/layout/img/wiki/launchers.png)
 
 
 
