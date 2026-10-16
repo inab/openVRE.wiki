@@ -142,10 +142,10 @@ These interfaces enable seamless transfer, management, and publication of data f
 - **B2SHARE** — EUDAT open data repository for storing, publishing, and sharing research data with metadata compliance. 
 - **Rclone** *(in progress)* — Command-line tool supporting 40+ cloud storage backends, ideal for syncing and secure data transfers.
 
-### 3.3.3 Puggable Resources
-<a name="puggable-resources"></a>
+### 3.3.3 Pluggable Resources
+<a name="pluggable-resources"></a>
 
-openVRE supports puggable resources, which are modular connectors for extending access to external computational, data, or visualization services.
+openVRE supports pluggable resources, which are modular connectors for extending access to external computational, data, or visualization services.
 Administrators can configure new back ends or link remote HPC/cloud systems, enabling hybrid or distributed computing environments.
 
 ## 3.4 Sites and Linked Accounts
