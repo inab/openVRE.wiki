@@ -40,7 +40,7 @@
   - [Repositories & Resources](Developing-and-Administering-OpenVRE#33-repositories--resources)
     - [Repository Interfaces](Developing-and-Administering-OpenVRE#repository-interfaces)
     - [Supported Repository Interfaces](Developing-and-Administering-OpenVRE#supported-repository-interfaces)
-    - [Puggable Resources](Developing-and-Administering-OpenVRE#puggable-resources)
+    - [Pluggable Resources](Developing-and-Administering-OpenVRE#pluggable-resources)
   - [Sites and Linked Accounts](Developing-and-Administering-OpenVRE#34-sites-and-linked-accounts)
     - [Register a New Linked Site](Developing-and-Administering-OpenVRE#register-a-new-linked-site)
     - [Set a New Linked Account](Developing-and-Administering-OpenVRE#adding-a-new-data-repository)
